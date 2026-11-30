@@ -18,7 +18,7 @@ var FAR_TRANSPORT = 'Gujarat, Maharashtra, Goa and J&K take 2–4 days';
 var GUIDES = [
   {
     out: 'p/Dropshoulders.html',
-    updated: '2026-11-16',
+    updated: '2026-11-30',
     main: 'oversize-240gsm',
     gsm: 240,
     compare: ['oversize-180gsm', 'oversize-210gsm', 'oversize-240gsm', 'acidwash-oversize', 'oversize-260gsm', 'shorts'],
@@ -190,6 +190,17 @@ function faqList(g, p, bySlug) {
      g._len[0] + ' to ' + g._len[1] + ' inches (S to XXL). See the size chart on this page.'],
     ['What fabric is it?',
      'Terry cotton / loopknit, heavy gauge, 100% cotton, bio-washed — 240 GSM.'],
+    ['Is 240 GSM good for T-shirts?',
+     'Yes, for oversized and drop-shoulder T-shirts. 240 GSM is a heavy fabric, so the T-shirt hangs straight, keeps its shape and gives a print a thick, stable base. ' +
+     'For a regular-fit T-shirt, 180 GSM is the usual weight.'],
+    ['What does 240 GSM mean, and how thick is it?',
+     'GSM is grams per square metre: one square metre of this fabric weighs 240 grams. A regular T-shirt is about 160 to 180 GSM, ' +
+     'so 240 GSM is about a third heavier and feels thicker in the hand.'],
+    ['240 GSM or 180 GSM: which should I buy?',
+     light ? 'Pick by fit and budget. ' + light.name + ' is lighter (' + priceLine(light) + '); ' + p.name + ' is the heavyweight (' + priceLine(p) + '). ' +
+       'Streetwear and premium brands mostly take 240 GSM; summer drops and budget orders take 180 GSM. One sample piece of each shows the difference in the hand.' : ''],
+    ['Do you have 220 GSM T-shirts?',
+     mid ? 'No. The closest we make are ' + mid.name + ' (' + priceLine(mid) + ') and ' + p.name + ' (' + priceLine(p) + ').' : ''],
     ['What is the difference between 240 GSM and 260 GSM?',
      heavy ? '260 GSM is heavier. Our ' + heavy.name + ' comes in ' + heavy.colors.join(' and ') + ', sizes ' + sizeSpan(heavy.sizes) +
        ', and costs ' + priceLine(heavy) + '. 240 GSM gives you ' + p.colors.length + ' colours at ' + rs(p.rate) + '/pc.' : ''],
