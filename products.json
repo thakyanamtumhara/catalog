@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-11",
+  "lastUpdated": "2026-12",
   "currency": "INR",
   "gstRate": 5,
   "moq": 10,
@@ -708,10 +708,18 @@
           "rates": [
             {
               "colors": [
-                "Black"
+                "Black",
+                "White",
+                "Navy",
+                "Off-white",
+                "Red"
               ],
               "colorCodes": [
-                "#222222"
+                "#222222",
+                "#FFFFFF",
+                "#1E3A5F",
+                "#FAF5E4",
+                "#DC143C"
               ],
               "pricePerSize": {
                 "36": 107,
@@ -735,10 +743,18 @@
             }
           ],
           "colors": [
-            "Black"
+            "Black",
+            "White",
+            "Navy",
+            "Off-white",
+            "Red"
           ],
           "colorCodes": [
-            "#222222"
+            "#222222",
+            "#FFFFFF",
+            "#1E3A5F",
+            "#FAF5E4",
+            "#DC143C"
           ],
           "imageCount": 7,
           "catalogUrl": "https://www.bulkplaintshirt.com/catalog/p/non-bio-round-neck/",
