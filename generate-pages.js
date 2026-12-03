@@ -1208,6 +1208,7 @@ function generateMainPage() {
     '    </a>\n' +
     '    <a class="end-cap-wa" href="' + RATE_ALERT_URL + '" target="_blank" rel="noopener">' + RATE_ALERT_LABEL + '</a>\n' +
     '    <a class="end-cap-phone" href="https://api.whatsapp.com/send/?phone=919336695049">+91 93366 95049</a>\n' +
+    '    <a class="end-cap-live" href="https://www.youtube.com/shorts/D7mgn_yIpdY" target="_blank" rel="noopener">&#9654; Godown tour \u2014 36 sec video</a>\n' +
     '    <a class="end-cap-live" href="https://www.youtube.com/@BulkPlainTshirt_com/live" target="_blank" rel="noopener">&#9654; Godown Live \u2014 watch our warehouse</a>\n' +
     '  </section>\n' +
     '  </main>\n\n' +
