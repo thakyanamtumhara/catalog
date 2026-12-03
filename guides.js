@@ -112,6 +112,24 @@ var GUIDES = [
       ['/p/430gsm-dropshoulder-hoodie.html', '430 GSM drop-shoulder hoodies: buyer guide'],
       ['/p/index.html', 'All buyer guides']
     ]
+  },
+  {
+    kind: 'acid',
+    out: 'p/AcidWashTshirt.html',
+    updated: '2026-12-03',
+    main: 'acidwash-oversize',
+    crumb: 'Acid wash T-shirts',
+    tab: 'AcidWash OS',
+    wa: 'Hi, I want acid wash T-shirts',
+    linkText: 'Read the full acid wash T-shirt buyer guide: what acid wash is, size chart, printing, what to expect after washing and delivery',
+    compare: ['oversize-180gsm', 'oversize-210gsm', 'oversize-240gsm', 'acidwash-oversize', 'oversize-260gsm'],
+    photos: [['m2', 'All six colours, laid flat'], [1, 'Front, on a model'], [2, 'Side, on a model'], [3, 'Back, on a model']],
+    video: { src: '/ph/vid/acidwash-os-multi-v2.mp4', poster: '/ph/vid/acidwash-os-multi-v2.jpg', label: 'All the acid wash colours' },
+    related: [
+      ['/p/Dropshoulders.html', '240 GSM oversized drop-shoulder T-shirts: buyer guide'],
+      ['/p/plainhoodie.html', 'Plain hoodies wholesale: buyer guide'],
+      ['/p/index.html', 'All buyer guides']
+    ]
   }
 ];
 
@@ -1073,6 +1091,225 @@ function renderKidsHoodie(g, p, list, bySlug, sizeCharts) {
     footerHtml();
 }
 
+function acidFaqs(p, bySlug, chest, len) {
+  var plain = bySlug['oversize-240gsm'];
+  var moq = p.moq || 10;
+  return [
+    ['What is the wholesale price of an acid wash T-shirt?',
+     'Our ' + p.name + ' is ' + rs(p.rate) + ' per piece for ' + moq + ' pieces or more' +
+     (sameAllSizes(p) ? ', the same for every size and colour' : ' (' + priceLine(p) + ')') + '. GST 5% is extra and every order gets a GST bill.'],
+    ['What is the minimum order?',
+     moq + ' pieces. You can mix acid wash colours and sizes, and other products too, to reach it.'],
+    ['Can I buy one acid wash T-shirt as a sample?',
+     'Yes. One sample piece costs ' + range(p.samplePrice, p.samplePriceMax) + ' plus GST. Check the fabric, the wash look and your print on it before a bulk order.'],
+    ['Which colours are available?',
+     p.colors.length + ' colours: ' + p.colors.join(', ') + '. The website shows which colours and sizes are in stock right now.'],
+    ['Do you have black acid wash T-shirts?',
+     p.colors.indexOf('Black') >= 0 ? 'Yes. Black acid wash is one of the ' + p.colors.length + ' colours, at ' + priceLine(p) + ' for ' + moq + '+ pieces. Washed black looks charcoal grey with a marbled pattern.' : ''],
+    ['Which sizes do you have, and how big is the fit?',
+     'Sizes ' + p.sizes.join(', ') + '. It is an oversized, drop-shoulder fit' + (chest[0] ? ': chest ' + chest[0] + ' to ' + chest[1] + ' inches and length ' + len[0] + ' to ' + len[1] + ' inches across the sizes' : '') + '. See the size chart on this page.'],
+    ['What fabric and GSM is it?',
+     '240 GSM. Our catalogue lists it as: ' + p.description + '.'],
+    ['Does acid wash fade after washing?',
+     'Yes, the acid look gets lighter with washing. Acid wash is a finish on the surface, and the acid-wash makers say it usually starts getting lighter after about 4 to 5 washes. That is normal for acid wash. Hand wash it and do not rub it hard.'],
+    ['Will every piece look the same?',
+     'No. Acid washing marks every T-shirt a little differently, so the pattern changes from piece to piece, and light lines or patches from the wash are part of the finish. If your customer needs every piece identical, choose a plain T-shirt.'],
+    ['Can I print on acid wash T-shirts?',
+     'Yes. DTF works on every colour. Screen printing and embroidery also work; bold, solid designs read best on the marbled surface. Always test your design on one sample piece first.'],
+    ['Do you have a plain (not acid wash) version?',
+     plain ? 'Yes: ' + plain.name + ', the same 240 GSM oversized drop-shoulder T-shirt without the wash, in ' + plain.colors.length + ' colours at ' + priceLine(plain) + '.' : ''],
+    ['How do you deliver?', DELIVERY_FAQ],
+    ['Can I visit the godown?', GODOWN_FAQ]
+  ].filter(function (x) { return x[1]; });
+}
+
+function renderAcid(g, p, list, bySlug, sizeCharts) {
+  var url = HOST + '/' + g.out;
+  var moq = p.moq || 10;
+  var chart = sizeCharts[p.sizeChart];
+  var chestRow = chart && chart.rows.filter(function (r) { return /chest/i.test(r.label); })[0];
+  var lenRow = chart && chart.rows.filter(function (r) { return /length/i.test(r.label) && !/sleeve/i.test(r.label); })[0];
+  var chest = chestRow ? [chestRow.values[0], chestRow.values[chestRow.values.length - 1]] : ['', ''];
+  var len = lenRow ? [lenRow.values[0], lenRow.values[lenRow.values.length - 1]] : ['', ''];
+  var gsm = gsmOf(p) || 240;
+  var plain = bySlug['oversize-240gsm'];
+  var shop = '/?tab=' + encodeURIComponent(g.tab);
+
+  var title = 'Acid Wash T-Shirts Wholesale India: ' + gsm + ' GSM Oversized, ' + rs(p.rate) + '/pc, ' + p.colors.length + ' Colours | BulkPlainTshirt.com';
+  var desc = 'Acid wash T-shirts wholesale: ' + gsm + ' GSM oversized drop-shoulder, 100% cotton French terry, ' + p.colors.length + ' colours incl. black, sizes ' +
+    sizeSpan(p.sizes) + '. ' + rs(p.rate) + '/pc + GST for ' + moq + '+ pcs, sample ' + rs(p.samplePrice) + '. Ships from our Delhi godown.';
+  var imgBase = '/catalog/images/' + p.slug + '/';
+  var images = g.photos.map(function (ph) { return HOST + imgBase + ph[0] + '.webp'; });
+  var faqs = acidFaqs(p, bySlug, chest, len);
+  var waText = encodeURIComponent(g.wa);
+
+  var ld = [
+    {
+      '@context': 'https://schema.org', '@type': 'Product',
+      name: 'Acid Wash Oversized T-Shirt ' + gsm + ' GSM (blank)', sku: p.nickname || p.slug,
+      description: p.description, material: '100% Cotton',
+      brand: { '@type': 'Brand', name: 'Sale91' },
+      color: p.colors.join(', '),
+      image: images,
+      offers: {
+        '@type': 'Offer', url: url, priceCurrency: 'INR', price: p.rate.toFixed(2),
+        availability: 'https://schema.org/InStock', itemCondition: 'https://schema.org/NewCondition',
+        eligibleQuantity: { '@type': 'QuantitativeValue', minValue: moq, unitCode: 'C62' },
+        priceSpecification: { '@type': 'UnitPriceSpecification', price: p.rate.toFixed(2), priceCurrency: 'INR', valueAddedTaxIncluded: false },
+        seller: { '@id': HOST + '/#business' }
+      }
+    },
+    {
+      '@context': 'https://schema.org', '@type': 'FAQPage',
+      mainEntity: faqs.map(function (x) { return { '@type': 'Question', name: x[0], acceptedAnswer: { '@type': 'Answer', text: x[1] } }; })
+    },
+    {
+      '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: HOST + '/' },
+        { '@type': 'ListItem', position: 2, name: 'Buyer guides', item: HOST + '/p/index.html' },
+        { '@type': 'ListItem', position: 3, name: g.crumb, item: url }
+      ]
+    },
+    {
+      '@context': 'https://schema.org', '@type': 'WebPage', '@id': url, url: url, name: title, description: desc,
+      dateModified: g.updated, isPartOf: { '@id': HOST + '/#website' }, about: { '@id': HOST + '/#business' }
+    }
+  ];
+
+  var swatches = p.colors.map(function (c, i) {
+    return '<li><span class="sw" style="background:' + esc(p.colorCodes[i] || '#ccc') + '"></span>' + esc(c) + '</li>';
+  }).join('');
+  var gallery = g.photos.map(function (ph, i) {
+    return '<figure><img src="' + imgBase + ph[0] + '.webp" width="600" height="600" alt="' + esc('Acid wash oversized T-shirt, ' + ph[1].toLowerCase()) + '"' +
+      (i < 2 ? '' : ' loading="lazy"') + ' decoding="async"><figcaption>' + esc(ph[1]) + '</figcaption></figure>';
+  }).join('');
+  var faqHtml = faqs.map(function (x) { return '<details><summary>' + esc(x[0]) + '</summary><p>' + esc(x[1]) + '</p></details>'; }).join('');
+  var related = g.related.map(function (r) { return '<li><a href="' + r[0] + '">' + esc(r[1]) + '</a></li>'; }).join('');
+
+  return headHtml(title, desc, url, images[0], ld) +
+    topHeader(waText) +
+    '<main class="wrap">\n' +
+    '<p class="crumbs"><a href="/">Home</a> › <a href="/p/index.html">Buyer guides</a> › ' + esc(g.crumb) + '</p>\n' +
+    '<h1>Acid Wash T-Shirts Wholesale in India: ' + gsm + ' GSM Oversized</h1>\n' +
+    '<p class="lede">Blank acid wash T-shirts in heavyweight ' + gsm + ' GSM cotton, oversized drop-shoulder fit, in ' + p.colors.length +
+    ' colours, shipped from our Delhi godown. Buy from ' + moq + ' pieces, or one sample piece first; the website shows live stock.</p>\n' +
+    '<div class="price"><div class="pill"><b>' + esc(priceLine(p)) + '</b><span>bulk, ' + moq + '+ pcs · GST 5% extra</span></div>' +
+    '<div class="pill"><b>' + esc(range(p.samplePrice, p.samplePriceMax)) + '</b><span>one sample piece</span></div>' +
+    '<div class="pill"><b>' + p.colors.length + ' colours</b><span>sizes ' + esc(sizeSpan(p.sizes)) + '</span></div></div>\n' +
+    '<div class="cta"><a class="btn main" href="' + shop + '">Order on the website</a><a class="btn alt" href="/delhi-stock.html">See live stock</a>' +
+    '<a class="btn alt" href="' + WA + waText + '">WhatsApp ' + PHONE_DISPLAY + '</a></div>\n' +
+    '<p class="note">Prices and colours on this page come from our live catalogue. Guide updated ' + prettyDate(g.updated) + '.</p>\n' +
+    '<div class="gal">' + gallery + '</div>\n' +
+    '<h2>Specifications</h2>\n<div class="tbl"><table class="specs">' +
+    '<tr><th>Product</th><td>' + esc(p.name) + ' (' + esc(p.nickname || '') + ')</td></tr>' +
+    '<tr><th>Fabric</th><td>' + esc(p.description) + '</td></tr>' +
+    '<tr><th>Weight</th><td>' + gsm + ' GSM (grams per square metre)</td></tr>' +
+    '<tr><th>Finish</th><td>Acid wash: a marbled, washed-out look, different on every piece</td></tr>' +
+    '<tr><th>Fit</th><td>Oversized, drop shoulder</td></tr>' +
+    '<tr><th>Sizes</th><td>' + esc(p.sizes.join(', ')) + '</td></tr>' +
+    '<tr><th>Colours</th><td>' + esc(p.colors.join(', ')) + '</td></tr>' +
+    '<tr><th>Bulk price</th><td>' + esc(priceLine(p)) + (sameAllSizes(p) ? ', same for every size and colour' : '') + ' · GST 5% extra</td></tr>' +
+    '<tr><th>Minimum order</th><td>' + moq + ' pieces · mix any products, colours and sizes</td></tr>' +
+    '<tr><th>Sample</th><td>1 piece for ' + esc(range(p.samplePrice, p.samplePriceMax)) + ' + GST</td></tr>' +
+    '<tr><th>Ships from</th><td>Our godown in Khanpur, New Delhi · GST bill with every order</td></tr>' +
+    '</table></div>\n' +
+    costTable(p) +
+    '<h2>Colours</h2>\n<ul class="colors">' + swatches + '</ul>\n' +
+    '<p>Acid washing takes colour off the surface unevenly, so each colour comes out as a lighter, marbled version of itself. Black, for example, turns a washed charcoal grey.</p>\n' +
+    (g.video ? '<p>' + esc(g.video.label) + ' on video:</p><video controls preload="none" playsinline poster="' + g.video.poster + '"><source src="' + g.video.src + '" type="video/mp4"></video>\n' : '') +
+    '<h2>Size chart</h2>\n' + sizeChartTable(chart, ': ') +
+    '<p class="note">Oversized drop-shoulder T-shirts are cut wide on purpose. Measure a T-shirt you like and compare it with this chart.</p>\n' +
+    '<h2>What is acid wash?</h2>\n' +
+    '<p>Acid wash is a finish given to a garment after it is made. The T-shirts are usually tumbled with pumice stones soaked in a bleaching agent. ' +
+    'Where the stones touch the fabric they take colour off, so the T-shirt comes out with a marbled, washed-out, vintage look. ' +
+    'Because the stones touch every piece differently, no two acid wash T-shirts look exactly the same.</p>\n' +
+    '<h3>Acid wash, stone wash and bio-wash</h3>\n<ul>' +
+    '<li><b>Stone wash</b>: tumbled with pumice stones only. The fade is softer and more even.</li>' +
+    '<li><b>Acid wash</b>: the stones carry a bleaching agent, so the fade is stronger and patchy, with a marbled pattern. It is also called a snow wash or moon wash.</li>' +
+    '<li><b>Bio-wash (enzyme wash)</b>: an enzyme wash that takes off loose fibres on the surface, so the fabric feels soft and smooth. It does not fade the colour. Our acid wash fabric is also bio-washed.</li>' +
+    '</ul>\n' +
+    '<h2>Why buyers stock acid wash T-shirts</h2>\n<ul>' +
+    '<li><b>A ready-made vintage look.</b> The wash gives a plain T-shirt the worn-in streetwear look buyers pay more for, with no extra work from you.</li>' +
+    '<li><b>One of a kind.</b> Every piece has its own pattern, which suits small drops and limited runs.</li>' +
+    '<li><b>A good base for simple designs.</b> A small chest logo, a back print or a one-line text looks finished on the washed surface.</li>' +
+    '<li><b>Heavyweight and oversized.</b> ' + gsm + ' GSM and the drop-shoulder cut give the boxy, premium feel streetwear buyers expect.</li>' +
+    '</ul>\n' +
+    '<h2>Black acid wash</h2>\n' +
+    '<p>Black is the colour most people search for in acid wash. Washed black does not stay jet black: it turns a charcoal grey with darker and lighter patches, the classic vintage band-T-shirt look. ' +
+    'White and light prints stand out well on it. If you want a solid, deep black instead, choose the plain ' + (plain ? '<a href="/p/Dropshoulders.html">' + esc(plain.name) + '</a> (' + esc(priceLine(plain)) + ')' : '240 GSM oversized T-shirt') + '.</p>\n' +
+    '<h2>Unisex fit</h2>\n' +
+    '<p>The oversized, drop-shoulder cut is meant to sit loose, so the same T-shirt works for men and women. For a looser or closer look, go one size up or down. ' +
+    'Use the chest and length in the size chart to choose.</p>\n' +
+    '<h2>Fabric: ' + gsm + ' GSM French terry</h2>\n' +
+    '<p>Our catalogue lists it as: ' + esc(p.description) + '. French terry, also called loopknit, has small loops on the inside and a smooth face on the outside. ' +
+    'The loops give the T-shirt its weight and body, and the smooth outside takes the wash and your print. GSM is the weight of the fabric in grams per square metre: everyday T-shirts are about 160 to 180 GSM, so ' +
+    gsm + ' GSM is a heavyweight T-shirt.</p>\n' +
+    '<h2>' + esc(p.name) + ' and our other oversized T-shirts</h2>\n' +
+    '<p>All our oversized T-shirts in one table. Bulk prices are per piece for ' + moq + '+ pieces, before 5% GST.</p>\n' +
+    compareTable(list, p.slug) +
+    (plain ? '<h2>Acid wash or plain ' + gsm + ' GSM: which to stock?</h2>\n' +
+      '<div class="tbl"><table><tr><th></th><th>' + esc(p.name) + '</th><th>' + esc(plain.name) + '</th></tr>' +
+      '<tr><th>Look</th><td>Washed, marbled, vintage; every piece a little different</td><td>Solid, even colour; every piece the same</td></tr>' +
+      '<tr><th>After washing</th><td>The acid look gets lighter, usually after about 4 to 5 washes</td><td>Stays a plain T-shirt</td></tr>' +
+      '<tr><th>Bulk price</th><td>' + esc(priceLine(p)) + '</td><td>' + esc(priceLine(plain)) + '</td></tr>' +
+      '<tr><th>Sample</th><td>' + esc(range(p.samplePrice, p.samplePriceMax)) + '</td><td>' + esc(range(plain.samplePrice, plain.samplePriceMax)) + '</td></tr>' +
+      '<tr><th>Colours</th><td>' + p.colors.length + '</td><td>' + plain.colors.length + '</td></tr>' +
+      '<tr><th>Sizes</th><td>' + esc(sizeSpan(p.sizes)) + '</td><td>' + esc(sizeSpan(plain.sizes)) + '</td></tr>' +
+      '</table></div>\n' +
+      '<p>Pick acid wash when the look itself is what you sell: vintage drops, band and event merchandise, streetwear with small prints. ' +
+      'Pick the plain ' + gsm + ' GSM T-shirt when you need the same colour on every piece, many colours, or big full-colour prints. ' +
+      'You can also stock both: the fit and the weight are the same, so one size chart works for both. ' +
+      '<a href="/p/Dropshoulders.html">Read the 240 GSM buyer guide</a>.</p>\n' : '') +
+    '<h2>Printing on acid wash T-shirts</h2>\n<ul>' +
+    '<li><b>DTF</b>: works on every colour, because the transfer carries its own white base. We print DTF sheets too: <a href="https://dtf.bulkplaintshirt.com/">order DTF prints</a>. They come as a separate parcel from the T-shirts.</li>' +
+    '<li><b>Screen printing</b>: works well. Thick, solid ink covers the marbled surface; thin or light ink lets the pattern show through, which some designs use on purpose.</li>' +
+    '<li><b>DTG</b>: possible, but these are dark, washed colours, so they need a pre-treatment and a white base first. Test it on a sample.</li>' +
+    '<li><b>Embroidery</b>: the heavy terry fabric holds stitches well, good for small chest logos.</li>' +
+    '</ul>\n<p class="note">Bold, simple designs read best on a washed surface. Always test your print on one sample piece before a bulk run.</p>\n' +
+    '<h2>What to expect after washing</h2>\n' +
+    '<p>Acid wash is a finish on the surface of the fabric, not a dye. So:</p>\n<ul>' +
+    '<li>The acid look gets lighter with washing. The acid-wash makers say it usually starts getting lighter after about 4 to 5 washes. That is normal for acid wash.</li>' +
+    '<li>Light lines or patches left by the wash are part of the finish, not a fault.</li>' +
+    '<li>Every piece looks a little different from the next.</li>' +
+    '</ul>\n<p>Tell your customers how to wash it:</p>\n<ul>' +
+    '<li>Hand wash.</li>' +
+    '<li>Keep the wash short, with no long soaking.</li>' +
+    '<li>Do not rub it hard.</li>' +
+    '</ul>\n<p>If your customers need a colour that stays the same wash after wash, choose a plain T-shirt instead' + (plain ? ', like our <a href="/p/Dropshoulders.html">' + esc(plain.name) + '</a>' : '') + '.</p>\n' +
+    '<h2>Who buys acid wash T-shirts</h2>\n<ul>' +
+    '<li><b>Streetwear and clothing brands</b> that sell vintage-look oversized T-shirts under their own name.</li>' +
+    '<li><b>Printing businesses</b> doing DTF, screen print or embroidery for their customers.</li>' +
+    '<li><b>Online sellers</b> on their own website, Instagram or marketplaces. We also ship <a href="/p/dropshipping.html">drop-shipping orders</a> straight to your customer.</li>' +
+    '<li><b>College fests, bands and events</b> that want merchandise with a vintage look.</li>' +
+    '</ul>\n' +
+    '<h2>How to check an acid wash blank before a bulk order</h2>\n<ul>' +
+    '<li>Order one sample piece first: it costs ' + esc(range(p.samplePrice, p.samplePriceMax)) + ' + GST.</li>' +
+    '<li>Look at the wash in daylight, front and back, and compare it with the photos and the video on this page.</li>' +
+    '<li>Feel both sides: smooth outside, small loops inside.</li>' +
+    '<li>Stretch the neck rib and let go: it should spring back flat.</li>' +
+    '<li>Print your real design on it before you print the whole run.</li>' +
+    '<li>Wash it once by hand and see how the look changes, so you know what to tell your customers.</li>' +
+    '</ul>\n' +
+    '<h2>Mistakes to avoid</h2>\n<ul>' +
+    '<li><b>Promising identical pieces.</b> The wash pattern changes from piece to piece. Show your customers that it is part of the look.</li>' +
+    '<li><b>Promising a colour that never changes.</b> The acid look gets lighter with washing. Say so on your listing.</li>' +
+    '<li><b>Skipping the sample.</b> One piece tells you more about the wash, the fit and your print than any photo.</li>' +
+    '<li><b>Promising colours before checking stock.</b> Check the <a href="/delhi-stock.html">live stock</a> for every colour and size before you take your customer\'s order.</li>' +
+    '</ul>\n' +
+    '<h2>How to order acid wash T-shirts</h2>\n<ol>' +
+    '<li>Open <a href="' + shop + '">' + esc(p.name) + '</a> on bulkplaintshirt.com (same as sale91.com) and pick your colours and sizes.</li>' +
+    '<li>Reach ' + moq + ' pieces in total. You can mix colours, sizes and other products. For one piece, choose the sample.</li>' +
+    '<li>Enter your pincode: the website shows the delivery options and the delivery date for it.</li>' +
+    '<li>Pay at checkout. Every order gets a GST bill.</li>' +
+    '</ol>\n' +
+    deliveryHtml() +
+    '<h2>Questions buyers ask</h2>\n' + faqHtml + '\n' +
+    '<h2>More guides</h2>\n<ul>' + related + '<li><a href="/catalog/">Full catalogue with live rates</a></li></ul>\n' +
+    '</main>\n' +
+    footerHtml();
+}
+
 function generateGuides(ctx) {
   var bySlug = {};
   ctx.products.forEach(function (p) { bySlug[p.slug] = p; });
@@ -1091,7 +1328,7 @@ function generateGuides(ctx) {
       g._photos = g.photos.filter(function (ph) { return p.colors.indexOf(ph[2].split(',')[0].trim()) >= 0; });
       if (!g._photos.length) throw new Error('guides.js: no photo of a listed colour for ' + g.out);
     }
-    var html = (g.kind === 'sublimation' ? renderSublimation : g.kind === 'hoodie' ? renderHoodie : g.kind === 'kidshoodie' ? renderKidsHoodie : render)(g, p, list, bySlug, ctx.sizeCharts);
+    var html = (g.kind === 'sublimation' ? renderSublimation : g.kind === 'hoodie' ? renderHoodie : g.kind === 'kidshoodie' ? renderKidsHoodie : g.kind === 'acid' ? renderAcid : render)(g, p, list, bySlug, ctx.sizeCharts);
     var out = path.join(__dirname, 'guides', g.out);
     fs.mkdirSync(path.dirname(out), { recursive: true });
     fs.writeFileSync(out, html);
