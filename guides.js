@@ -1107,7 +1107,7 @@ function acidFaqs(p, bySlug, chest, len) {
     ['Do you have black acid wash T-shirts?',
      p.colors.indexOf('Black') >= 0 ? 'Yes. Black acid wash is one of the ' + p.colors.length + ' colours, at ' + priceLine(p) + ' for ' + moq + '+ pieces. Washed black looks charcoal grey with a marbled pattern.' : ''],
     ['Which sizes do you have, and how big is the fit?',
-     'Sizes ' + p.sizes.join(', ') + '. It is an oversized, drop-shoulder fit' + (chest[0] ? ': chest ' + chest[0] + ' to ' + chest[1] + ' inches and length ' + len[0] + ' to ' + len[1] + ' inches across the sizes' : '') + '. See the size chart on this page.'],
+     'Sizes ' + p.sizes.join(', ') + '. It is an oversized, drop-shoulder fit' + (chest[0] ? ': chest ' + chest[0] + ' to ' + chest[1] + ' inches and length ' + len[0] + ' to ' + len[1] + ' inches from S to XXL' : '') + '. See the size chart on this page.'],
     ['What fabric and GSM is it?',
      '240 GSM. Our catalogue lists it as: ' + p.description + '.'],
     ['Does acid wash fade after washing?',
