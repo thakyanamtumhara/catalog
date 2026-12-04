@@ -223,6 +223,18 @@ CATALOG_DATA.categories.forEach(function (cat) {
 var pDir = path.join(__dirname, 'p');
 if (!fs.existsSync(pDir)) fs.mkdirSync(pDir);
 
+// One piece WITH GST (4-Dec-2026). Google: Indian prices must include GST, and an item with a minimum quantity must be
+// priced for the minimum purchasable quantity. One piece is always buyable (sample rate), so the feed, the page's Offer
+// and a visible line carry sample + 5% GST rounded up, exactly as the website checkout (new.js Math.ceil(x * 5 / 100)).
+// Rolled out product by product: INCL_GST_SLUGS lists the switched ones; null = every product.
+var GARMENT_GST_PCT = 5;
+var INCL_GST_SLUGS = { 'sublimation-t-shirt': 1, 'kids-round-neck': 1 };
+function inclGst(p) { return !INCL_GST_SLUGS || !!INCL_GST_SLUGS[p.slug]; }
+function onePiece(price) { return price + Math.ceil(price * GARMENT_GST_PCT / 100); }
+function onePieceText(p) {
+  return p.samplePriceMax > p.samplePrice ? onePiece(p.samplePrice) + '–₹' + onePiece(p.samplePriceMax) : String(onePiece(p.samplePrice));
+}
+
 products.forEach(function (p) {
   var dir = path.join(pDir, p.slug);
   if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
@@ -297,6 +309,20 @@ products.forEach(function (p) {
       }
     ]
   };
+  if (inclGst(p)) {
+    productLd.offers = {
+      "@type": "Offer",
+      "url": canonicalUrl,
+      "price": onePiece(p.samplePrice),
+      "priceCurrency": "INR",
+      "priceSpecification": { "@type": "PriceSpecification", "price": onePiece(p.samplePrice), "priceCurrency": "INR", "valueAddedTaxIncluded": true },
+      "eligibleQuantity": { "@type": "QuantitativeValue", "value": 1, "unitCode": "C62" },
+      "availability": "https://schema.org/InStock",
+      "itemCondition": "https://schema.org/NewCondition",
+      "seller": { "@type": "Organization", "name": "Sale91", "url": "https://www.bulkplaintshirt.com" }
+    };
+    productLd.additionalProperty.push({ "@type": "PropertyValue", "name": "Bulk rate (minimum " + (p.moq || 10) + " pieces, GST extra)", "value": rateRange(p) + " per piece" });
+  }
   if (allImageUrls.length) productLd.image = allImageUrls;
 
   // Breadcrumb JSON-LD
@@ -481,6 +507,7 @@ products.forEach(function (p) {
     '<h2 style="color:white;margin:8px 0;">' + esc(p.name) + ' — Premium Blank ' + esc(p.categoryName) + '</h2>' +
     '<p style="color:#94a3b8;margin:4px 0;">' + esc(p.description) + '</p>' +
     '<p style="font-size:20px;font-weight:700;color:#4ade80;margin:12px 0;">₹' + p.rate + '/pc Bulk | ₹' + p.samplePrice + '/pc Sample</p>' +
+    (inclGst(p) ? '<p style="font-size:16px;font-weight:700;color:#e2e8f0;margin:4px 0 12px;">1 piece price: ₹' + onePieceText(p) + ' including ' + GARMENT_GST_PCT + '% GST</p>' : '') +
     '<a href="https://www.bulkplaintshirt.com" style="display:inline-block;background:#2563eb;color:white;padding:12px 24px;border-radius:8px;text-decoration:none;font-weight:700;margin-top:8px;">Order on the Website</a> ' +
     '<a href="https://whatsapp.sale91.com" style="display:inline-block;background:#25d366;color:white;padding:12px 24px;border-radius:8px;text-decoration:none;font-weight:700;margin-top:8px;">Questions? WhatsApp</a>' +
     '</div>' +
@@ -734,6 +761,7 @@ llmsComment +
 '    <div style="padding:0 16px 16px;">\n' +
 '      <h1>' + esc(p.name) + ' (' + esc(p.nickname) + ') — Premium Blank ' + esc(p.categoryName) + ' Wholesale India | Sale91</h1>\n' +
 '      <p style="font-size:18px;font-weight:700;color:#16a34a;margin:8px 0;">\u20B9' + p.rate + '/pc Bulk | \u20B9' + p.samplePrice + '/pc Sample</p>\n' +
+(inclGst(p) ? '      <p style="font-size:16px;font-weight:700;color:#0f172a;margin:4px 0 8px;">1 piece price: \u20B9' + onePieceText(p) + ' including ' + GARMENT_GST_PCT + '% GST</p>\n' : '') +
 '      <p style="color:#64748b;margin-bottom:8px;">' + esc(p.description) + '</p>\n' +
 '      <p><strong>Colors (' + p.colors.length + '):</strong> ' + esc(p.colors.join(', ')) + '</p>\n' +
 '      <p><strong>Sizes:</strong> ' + esc(p.sizes.join(', ')) + '</p>\n' +
@@ -1381,9 +1409,13 @@ function generateMyCatalogPage() {
 // Google Merchant Center feed (17-Oct-2026). Before this the account carried 16 hand-added products whose prices had
 // gone stale and which still listed Varsity (closed 23-Sep-2026), a gym vest and a pant we do not sell. The feed is
 // generated from the same catalog.js as every page, so a rate change or a closed product reaches Google with the next
-// deploy and can never drift again. One item per product, priced per piece BEFORE GST - exactly what the landing page
-// says ("Rs 200/pc bulk ... GST 5% extra"), because Google requires the feed price to match the page.
-// Left out on purpose: hidden products (Boxy Fit until it launches) and DTF (a per-metre print service, not a garment).
+// deploy and can never drift again. One item per product. PRICE (changed 4-Dec-2026): the bulk rate before GST was
+// against Google's rules (India = price WITH GST; a minimum-quantity item = price of the minimum buyable quantity), so a
+// product in INCL_GST_SLUGS is priced at ONE piece with GST (onePiece), the same number as its page's Offer, its visible
+// "1 piece price" line and the website checkout. Do NOT go back to the before-GST bulk rate.
+// Left out on purpose: hidden products (Boxy Fit until it launches), DTF (a per-metre print service, not a garment),
+// and MERCHANT_EXCLUDE (products the website no longer sells at the catalog's price).
+var MERCHANT_EXCLUDE = { 'shorts': 'regular Shorts are not on the website since the Lot Sale (only "Sale: Shorts")' };
 var MERCHANT_TITLES = {
   'oversize-210gsm': 'Oversized Drop Shoulder T-Shirt 210 GSM Terry Cotton',
   'oversize-180gsm': 'Oversized Drop Shoulder T-Shirt 180 GSM Supercombed Cotton',
@@ -1406,7 +1438,7 @@ var MERCHANT_TITLES = {
 var MERCHANT_GOOGLE_CAT = { 'shorts': 'Apparel & Accessories > Clothing > Shorts' };
 var MERCHANT_GST_PCT = 5;   // garments; DTF (18%) is not in this feed
 function generateMerchantFeed() {
-  var items = products.filter(function (p) { return !p.hidden; }).map(function (p) {
+  var items = products.filter(function (p) { return !p.hidden && !MERCHANT_EXCLUDE[p.slug]; }).map(function (p) {
     var url = SITE_DOMAIN + '/p/' + p.slug + '/';
     var main = SITE_DOMAIN + '/images/' + p.slug + '/' + p.mainImage + '.webp';
     var extra = p.imageRefs.slice(0, 10).map(function (r) {
@@ -1415,8 +1447,11 @@ function generateMerchantFeed() {
     var priceLine = p.rate === p.rateMax ? 'Rs ' + p.rate + ' per piece' : 'Rs ' + p.rate + ' to Rs ' + p.rateMax + ' per piece by size';
     var desc = p.description.replace(/\s*$/, '').replace(/([^.])$/, '$1.')
       + ' Sizes ' + p.sizes.join(', ') + '. ' + p.colors.length + ' colours: ' + p.colors.join(', ') + '.'
-      + ' Minimum order ' + (p.moq || 10) + ' pieces, mix any colours and sizes.'
-      + ' Bulk rate ' + priceLine + ', GST ' + MERCHANT_GST_PCT + '% extra.'
+      + (inclGst(p)
+        ? ' 1 piece Rs ' + onePieceText(p).replace('–₹', ' to Rs ') + ' including ' + MERCHANT_GST_PCT + '% GST.'
+          + ' Bulk rate for ' + (p.moq || 10) + ' pieces or more (mix any colours and sizes) ' + priceLine + ' + ' + MERCHANT_GST_PCT + '% GST.'
+        : ' Minimum order ' + (p.moq || 10) + ' pieces, mix any colours and sizes.'
+          + ' Bulk rate ' + priceLine + ', GST ' + MERCHANT_GST_PCT + '% extra.')
       + ' Ready stock in Delhi, dispatch the same day, GST invoice with every order.';
     return '  <item>\n'
       + '    <g:id>' + esc(p.slug) + '</g:id>\n'
@@ -1426,7 +1461,7 @@ function generateMerchantFeed() {
       + '    <g:image_link>' + esc(main) + '</g:image_link>\n'
       + extra.map(function (u) { return '    <g:additional_image_link>' + esc(u) + '</g:additional_image_link>\n'; }).join('')
       + '    <g:availability>in_stock</g:availability>\n'
-      + '    <g:price>' + p.rate + '.00 INR</g:price>\n'
+      + '    <g:price>' + (inclGst(p) ? onePiece(p.samplePrice) : p.rate) + '.00 INR</g:price>\n'
       + '    <g:brand>Sale91</g:brand>\n'
       + '    <g:condition>new</g:condition>\n'
       + '    <g:identifier_exists>no</g:identifier_exists>\n'
