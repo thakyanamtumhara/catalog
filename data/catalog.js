@@ -214,6 +214,9 @@ const CATALOG_DATA = {
         },
         {
           name: "Non Bio Round Neck", shipKg: 0.21,
+          videos: [
+            { src: "/ph/vid/non-bio-rneck-5-colours.mp4", poster: "/ph/vid/non-bio-rneck-5-colours.jpg" }
+          ],
           id: "roundneck-tees-2",
           nickname: "NBio",
           description: "Non Bio Round neck, 180gsm, 88% Cotton, 12% Polyester",
@@ -223,7 +226,7 @@ const CATALOG_DATA = {
           moq: 10,
           colors: ["Black", "White", "Navy", "Off-white", "Red"],
           colorCodes: ["#222222", "#FFFFFF", "#1E3A5F", "#FAF5E4", "#DC143C"],
-          imageFiles: [1,2,3,4,5,6],
+          imageFiles: [1,2,3,4,5,6,7,8,9,10,11,12,13,14],
           sizes: ["36", "38", "40", "42", "44", "46"],
           bulkPrices: [107, 107, 107, 107, 112, 112],
           catalogUrl: "https://docs.google.com/presentation/d/1ru4nIzCmrIIZInYCBpBasU9wxbF4gPYb89OF_zc89jw/pub?start=false&loop=false&delayms=3000"
