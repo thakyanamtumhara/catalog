@@ -229,7 +229,9 @@ if (!fs.existsSync(pDir)) fs.mkdirSync(pDir);
 // Rolled out product by product: INCL_GST_SLUGS lists the switched ones; null = every product.
 var GARMENT_GST_PCT = 5;
 var INCL_GST_SLUGS = { 'sublimation-t-shirt': 1, 'kids-round-neck': 1 };
-function inclGst(p) { return !INCL_GST_SLUGS || !!INCL_GST_SLUGS[p.slug]; }
+var MERCHANT_EXCLUDE = { 'shorts': 'regular Shorts are not on the website since the Lot Sale (only "Sale: Shorts")' };
+function inMerchantFeed(p) { return !p.hidden && !MERCHANT_EXCLUDE[p.slug]; }
+function inclGst(p) { return inMerchantFeed(p) && (!INCL_GST_SLUGS || !!INCL_GST_SLUGS[p.slug]); }
 function onePiece(price) { return price + Math.ceil(price * GARMENT_GST_PCT / 100); }
 function onePieceText(p) {
   return p.samplePriceMax > p.samplePrice ? onePiece(p.samplePrice) + '–₹' + onePiece(p.samplePriceMax) : String(onePiece(p.samplePrice));
@@ -1415,7 +1417,6 @@ function generateMyCatalogPage() {
 // "1 piece price" line and the website checkout. Do NOT go back to the before-GST bulk rate.
 // Left out on purpose: hidden products (Boxy Fit until it launches), DTF (a per-metre print service, not a garment),
 // and MERCHANT_EXCLUDE (products the website no longer sells at the catalog's price).
-var MERCHANT_EXCLUDE = { 'shorts': 'regular Shorts are not on the website since the Lot Sale (only "Sale: Shorts")' };
 var MERCHANT_TITLES = {
   'oversize-210gsm': 'Oversized Drop Shoulder T-Shirt 210 GSM Terry Cotton',
   'oversize-180gsm': 'Oversized Drop Shoulder T-Shirt 180 GSM Supercombed Cotton',
@@ -1438,7 +1439,7 @@ var MERCHANT_TITLES = {
 var MERCHANT_GOOGLE_CAT = { 'shorts': 'Apparel & Accessories > Clothing > Shorts' };
 var MERCHANT_GST_PCT = 5;   // garments; DTF (18%) is not in this feed
 function generateMerchantFeed() {
-  var items = products.filter(function (p) { return !p.hidden && !MERCHANT_EXCLUDE[p.slug]; }).map(function (p) {
+  var items = products.filter(inMerchantFeed).map(function (p) {
     var url = SITE_DOMAIN + '/p/' + p.slug + '/';
     var main = SITE_DOMAIN + '/images/' + p.slug + '/' + p.mainImage + '.webp';
     var extra = p.imageRefs.slice(0, 10).map(function (r) {
