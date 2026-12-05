@@ -26,6 +26,7 @@ var GUIDES = [
              [11, 'Lavender'], [8, 'Brown'], [20, 'Red'], [23, 'Maroon'], [24, 'Army Green'], [27, 'Charcoal']],
     video: { src: '/ph/vid/oversize-240gsm-royalblue-navy.mp4', poster: '/ph/vid/oversize-240gsm-royalblue-navy.jpg', label: 'Royal Blue and Navy' },
     related: [
+      ['/p/260-gsm-oversized-t-shirt-wholesale.html', '260 GSM oversized T-shirts: buyer guide (price by size, moon patch)'],
       ['/p/dtf-vs-screen-print-vs-embroidery-real-cost-breakdown-on.html', 'DTF vs screen print vs embroidery: real cost on a ₹500 T-shirt'],
       ['/p/index.html', 'All buyer guides']
     ]
@@ -128,6 +129,27 @@ var GUIDES = [
     related: [
       ['/p/Dropshoulders.html', '240 GSM oversized drop-shoulder T-shirts: buyer guide'],
       ['/p/plainhoodie.html', 'Plain hoodies wholesale: buyer guide'],
+      ['/p/index.html', 'All buyer guides']
+    ]
+  },
+  {
+    kind: 'os260',
+    out: 'p/260-gsm-oversized-t-shirt-wholesale.html',
+    updated: '2026-12-05',
+    main: 'oversize-260gsm',
+    crumb: '260 GSM oversized T-shirts',
+    tab: 'Oversize 260gsm',
+    wa: 'Hi, I want 260 GSM oversized T-shirts',
+    carton: 5,
+    linkText: 'Read the full 260 GSM oversized T-shirt buyer guide: price by size, size chart, moon patch, 260 vs 240 GSM and delivery',
+    compare: ['oversize-180gsm', 'oversize-210gsm', 'oversize-240gsm', 'acidwash-oversize', 'oversize-260gsm'],
+    photos: [['m2', 'Black'], ['1b', 'Black, front (model wears S)'], ['2b', 'Black, side'], ['3b', 'Black, back'],
+             ['5b', 'White, front (model wears S)'], ['6b', 'White, side'], ['7b', 'White, back'],
+             ['4b', 'Inside the back neck: the moon patch'], ['9b', 'Rib collar and size label']],
+    video: { src: '/ph/vid/oversize-260gsm-white.mp4', poster: '/ph/vid/oversize-260gsm-white.jpg', label: 'The White 260 GSM T-shirt' },
+    related: [
+      ['/p/Dropshoulders.html', '240 GSM oversized drop-shoulder T-shirts: buyer guide'],
+      ['/p/AcidWashTshirt.html', 'Acid wash oversized T-shirts: buyer guide'],
       ['/p/index.html', 'All buyer guides']
     ]
   }
@@ -1310,6 +1332,235 @@ function renderAcid(g, p, list, bySlug, sizeCharts) {
     footerHtml();
 }
 
+function os260Faqs(g, p, bySlug, chart) {
+  var moq = p.moq || 10;
+  var t = p.tiers[0];
+  var by = p.sizes.map(function (sz, i) { return sz + ' ' + rs(t.bulkPrices[i]); }).join(', ');
+  var chest = chartSpan(chart, /^chest$/i), len = chartSpan(chart, /^length$/i);
+  var s240 = bySlug['oversize-240gsm'], light = bySlug['oversize-180gsm'], mid = bySlug['oversize-210gsm'];
+  return [
+    ['What is the wholesale price of a 260 GSM T-shirt?',
+     'Our ' + p.name + ' oversized T-shirt is priced by size, per piece for ' + moq + ' pieces or more: ' + by + '. GST 5% is extra and you get a GST bill.'],
+    ['What is the minimum order?',
+     moq + ' pieces. You can mix any products, colours and sizes to reach it.'],
+    ['Can I buy one piece as a sample first?',
+     'Yes. One sample piece in any size costs ' + range(p.samplePrice, p.samplePriceMax) + ' plus GST, so you can feel the fabric and test your print before a bulk order.'],
+    ['Which colours are available in 260 GSM?',
+     joinAnd(p.colors) + '. The website shows which sizes are in stock right now.'],
+    ['Which sizes do you have?',
+     p.sizes.length + ' sizes: ' + p.sizes.join(', ') + '.' + (chest && len ? ' Chest goes from ' + chest.lo + ' to ' + chest.hi + ' inches and length from ' + len.lo + ' to ' + len.hi + ' inches. See the size chart on this page.' : '')],
+    ['What fabric is it?',
+     p.description + '.'],
+    ['What is a moon patch?',
+     'A half-moon shaped piece of fabric sewn inside the back of the neck, just under the size label. It covers the neck seam, so the inside looks clean and finished. It is a detail you usually see on premium streetwear T-shirts.'],
+    s240 ? ['What is the difference between 260 GSM and 240 GSM?',
+     '260 GSM is about ' + Math.round((260 - 240) / 240 * 100) + '% heavier per square metre, has the moon patch and comes in ' + sizeSpan(p.sizes) + ', priced by size (' + range(p.rate, p.rateMax) + '/pc). ' +
+     'Our ' + s240.name + ' costs ' + priceLine(s240) + ' for every size and comes in ' + s240.colors.length + ' colours, sizes ' + sizeSpan(s240.sizes) + '.'] : null,
+    light && mid ? ['Is 260 GSM too warm for summer?',
+     'It is our heaviest oversized T-shirt, so it is warmer than a regular one. For peak summer, buyers also pick our ' + light.name + ' (' + priceLine(light) + ') or ' + mid.name + ' (' + priceLine(mid) + ').'] : null,
+    ['Is there a discount for full cartons?',
+     'Yes. A carton of 260 GSM T-shirts is ' + g.carton + ' pieces. When every size of a colour in your order is a multiple of ' + g.carton + ', the website takes a per-piece discount off by itself at checkout.'],
+    ['How do you deliver?', DELIVERY_FAQ],
+    ['Can I visit the godown?', GODOWN_FAQ]
+  ].filter(Boolean);
+}
+
+function renderOs260(g, p, list, bySlug, sizeCharts) {
+  var url = HOST + '/' + g.out;
+  var moq = p.moq || 10;
+  var chart = sizeCharts[p.sizeChart];
+  var gsm = gsmOf(p) || 260;
+  var t = p.tiers[0];
+  var shop = '/?tab=' + encodeURIComponent(g.tab);
+  var s240 = bySlug['oversize-240gsm'], light = bySlug['oversize-180gsm'], mid = bySlug['oversize-210gsm'], acid = bySlug['acidwash-oversize'];
+  var widest = list.every(function (q) { return q.sizes.length <= p.sizes.length; });
+  var price = range(p.rate, p.rateMax) + '/pc';
+  var sample = range(p.samplePrice, p.samplePriceMax);
+
+  var title = gsm + ' GSM Oversized T-Shirts Wholesale India: ' + price + ', ' + joinAnd(p.colors) + ' | BulkPlainTshirt.com';
+  var desc = gsm + ' GSM oversized drop-shoulder T-shirts wholesale: heavyweight terry loopknit, 100% cotton, bio-washed, with a moon patch. ' +
+    joinAnd(p.colors) + ', sizes ' + sizeSpan(p.sizes) + '. ' + price + ' + GST for ' + moq + '+ pcs by size, sample ' + sample + '. Ships from our Delhi godown.';
+  var imgBase = '/catalog/images/' + p.slug + '/';
+  var images = g.photos.map(function (ph) { return HOST + imgBase + ph[0] + '.webp'; });
+  var faqs = os260Faqs(g, p, bySlug, chart);
+  var waText = encodeURIComponent(g.wa);
+
+  var ld = [
+    {
+      '@context': 'https://schema.org', '@type': 'Product',
+      name: p.name + ' Oversized Drop-Shoulder T-Shirt (blank)', sku: p.nickname || p.slug,
+      description: p.description, material: '100% Cotton',
+      brand: { '@type': 'Brand', name: 'Sale91' },
+      color: p.colors.join(', '),
+      image: images,
+      offers: {
+        '@type': 'AggregateOffer', url: url, priceCurrency: 'INR',
+        lowPrice: p.rate.toFixed(2), highPrice: p.rateMax.toFixed(2), offerCount: p.colors.length * p.sizes.length,
+        itemCondition: 'https://schema.org/NewCondition',
+        eligibleQuantity: { '@type': 'QuantitativeValue', minValue: moq, unitCode: 'C62' },
+        seller: { '@id': HOST + '/#business' }
+      }
+    },
+    {
+      '@context': 'https://schema.org', '@type': 'FAQPage',
+      mainEntity: faqs.map(function (x) { return { '@type': 'Question', name: x[0], acceptedAnswer: { '@type': 'Answer', text: x[1] } }; })
+    },
+    {
+      '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: HOST + '/' },
+        { '@type': 'ListItem', position: 2, name: 'Buyer guides', item: HOST + '/p/index.html' },
+        { '@type': 'ListItem', position: 3, name: g.crumb, item: url }
+      ]
+    },
+    {
+      '@context': 'https://schema.org', '@type': 'WebPage', '@id': url, url: url, name: title, description: desc,
+      dateModified: g.updated, isPartOf: { '@id': HOST + '/#website' }, about: { '@id': HOST + '/#business' }
+    }
+  ];
+
+  var chestRow = chart && chart.rows.filter(function (r) { return /^chest$/i.test(r.label); })[0];
+  var lenRow = chart && chart.rows.filter(function (r) { return /^length$/i.test(r.label); })[0];
+  var sizeRows = p.sizes.map(function (sz, i) {
+    var pr = t.bulkPrices[i];
+    return '<tr><th>' + esc(sz) + '</th><td>' + rs(pr) + '</td><td>' + inr(pr * 1.05) + '</td>' +
+      (chestRow ? '<td>' + chestRow.values[i] + '"</td>' : '') + (lenRow ? '<td>' + lenRow.values[i] + '"</td>' : '') + '</tr>';
+  }).join('');
+  var priceTable = '<div class="tbl"><table><tr><th>Size</th><th>Per piece</th><th>With 5% GST</th>' +
+    (chestRow ? '<th>Chest</th>' : '') + (lenRow ? '<th>Length</th>' : '') + '</tr>' + sizeRows + '</table></div>';
+
+  var vs240 = '';
+  if (s240) {
+    var both = p.sizes.filter(function (sz) { return s240.sizes.indexOf(sz) >= 0; });
+    var p240 = s240.tiers[0];
+    vs240 = '<div class="tbl"><table><tr><th>Size</th><th>' + esc(s240.name) + '</th><th>' + esc(p.name) + '</th><th>Difference</th></tr>' +
+      both.map(function (sz) {
+        var a = p240.bulkPrices[s240.sizes.indexOf(sz)], b = t.bulkPrices[p.sizes.indexOf(sz)], d = b - a;
+        return '<tr><th>' + esc(sz) + '</th><td>' + rs(a) + '</td><td>' + rs(b) + '</td><td>' + (d === 0 ? 'same' : (d > 0 ? '+' : '−') + rs(Math.abs(d))) + '</td></tr>';
+      }).join('') + '</table></div>\n' +
+      '<p>Only ' + esc(p.name) + ' has ' + esc(joinAnd(p.sizes.filter(function (sz) { return s240.sizes.indexOf(sz) < 0; }))) + '. ' +
+      'Prices are per piece for ' + moq + '+ pieces, before 5% GST.</p>\n';
+  }
+
+  var swatches = p.colors.map(function (c, i) {
+    return '<li><span class="sw" style="background:' + esc(p.colorCodes[i] || '#ccc') + '"></span>' + esc(c) + '</li>';
+  }).join('');
+  var gallery = g.photos.map(function (ph, i) {
+    return '<figure><img src="' + imgBase + ph[0] + '.webp" width="600" height="600" alt="' + esc(p.name + ' oversized T-shirt: ' + ph[1]) + '"' +
+      (i < 2 ? '' : ' loading="lazy"') + ' decoding="async"><figcaption>' + esc(ph[1]) + '</figcaption></figure>';
+  }).join('');
+  var faqHtml = faqs.map(function (x) { return '<details><summary>' + esc(x[0]) + '</summary><p>' + esc(x[1]) + '</p></details>'; }).join('');
+  var related = g.related.map(function (r) { return '<li><a href="' + r[0] + '">' + esc(r[1]) + '</a></li>'; }).join('');
+
+  return headHtml(title, desc, url, images[0], ld) +
+    topHeader(waText) +
+    '<main class="wrap">\n' +
+    '<p class="crumbs"><a href="/">Home</a> › <a href="/p/index.html">Buyer guides</a> › ' + esc(g.crumb) + '</p>\n' +
+    '<h1>' + gsm + ' GSM Oversized T-Shirts: Wholesale in India</h1>\n' +
+    '<p class="lede">Our heaviest blank oversized T-shirt: ' + gsm + ' GSM terry loopknit, 100% cotton, bio-washed, with a drop shoulder and a moon patch inside the neck. ' +
+    'In ' + esc(joinAnd(p.colors)) + ', sizes ' + esc(sizeSpan(p.sizes)) + ', shipped from our Delhi godown. Buy from ' + moq + ' pieces, or one sample piece first; the website shows live stock.</p>\n' +
+    '<div class="price"><div class="pill"><b>' + esc(price) + '</b><span>bulk by size, ' + moq + '+ pcs · GST 5% extra</span></div>' +
+    '<div class="pill"><b>' + esc(sample) + '</b><span>one sample piece, any size</span></div>' +
+    '<div class="pill"><b>' + esc(joinAnd(p.colors)) + '</b><span>sizes ' + esc(sizeSpan(p.sizes)) + '</span></div></div>\n' +
+    '<div class="cta"><a class="btn main" href="' + shop + '">Order on the website</a><a class="btn alt" href="/delhi-stock.html">See live stock</a>' +
+    '<a class="btn alt" href="' + WA + waText + '">WhatsApp ' + PHONE_DISPLAY + '</a></div>\n' +
+    '<p class="note">Prices, colours and sizes on this page come from our live catalogue. Guide updated ' + prettyDate(g.updated) + '.</p>\n' +
+    '<div class="gal">' + gallery + '</div>\n' +
+    '<h2>Specifications</h2>\n<div class="tbl"><table class="specs">' +
+    '<tr><th>Product</th><td>' + esc(p.name) + ' (' + esc(p.nickname || '') + ')</td></tr>' +
+    '<tr><th>Fabric</th><td>' + esc(p.description) + '</td></tr>' +
+    '<tr><th>Weight</th><td>' + gsm + ' GSM (grams per square metre)</td></tr>' +
+    '<tr><th>Fit</th><td>Oversized, drop shoulder</td></tr>' +
+    '<tr><th>Neck</th><td>Rib collar, moon patch inside the back neck</td></tr>' +
+    '<tr><th>Colours</th><td>' + esc(joinAnd(p.colors)) + '</td></tr>' +
+    '<tr><th>Sizes</th><td>' + esc(p.sizes.join(', ')) + '</td></tr>' +
+    '<tr><th>Bulk price</th><td>' + esc(price) + ' by size · GST 5% extra</td></tr>' +
+    '<tr><th>Minimum order</th><td>' + moq + ' pieces · mix any products, colours and sizes</td></tr>' +
+    '<tr><th>Sample</th><td>1 piece for ' + esc(sample) + ' + GST</td></tr>' +
+    '<tr><th>Carton</th><td>' + g.carton + ' pieces</td></tr>' +
+    '<tr><th>Ships from</th><td>Our godown in Khanpur, New Delhi · GST bill with every order</td></tr>' +
+    '</table></div>\n' +
+    '<h2>Price by size</h2>\n' +
+    '<p>The price goes up with the size. Per piece for ' + moq + ' pieces or more:</p>\n' + priceTable +
+    '<p class="note">Example: 10 pieces in size M cost ' + inr(t.bulkPrices[p.sizes.indexOf('M')] * 10) + ' + ' + inr(t.bulkPrices[p.sizes.indexOf('M')] * 10 * 0.05) + ' GST = ' +
+    inr(t.bulkPrices[p.sizes.indexOf('M')] * 10 * 1.05) + ', before delivery and before the full-carton discount. When every size of a colour is a multiple of ' + g.carton +
+    ' pieces (one carton), the website takes a per-piece discount off by itself. Checkout shows your exact total.</p>\n' +
+    '<h2>Colours</h2>\n<ul class="colors">' + swatches + '</ul>\n' +
+    '<p>Both colours take every print method; see Printing below.</p>\n' +
+    (g.video ? '<p>' + esc(g.video.label) + ' on video:</p><video controls preload="none" playsinline poster="' + g.video.poster + '"><source src="' + g.video.src + '" type="video/mp4"></video>\n' : '') +
+    '<h2>Size chart</h2>\n' + sizeChartTable(chart) +
+    '<p class="note">Oversized drop-shoulder tees are cut wide on purpose. Measure a T-shirt you like and compare it with this chart. ' +
+    (widest ? 'With ' + p.sizes.length + ' sizes from ' + esc(p.sizes[0]) + ' to ' + esc(p.sizes[p.sizes.length - 1]) + ', this is the widest size range of our oversized tees.' : '') + '</p>\n' +
+    '<h2>What is a moon patch?</h2>\n' +
+    '<p>Turn the T-shirt inside out and look under the size label: a half-moon shaped piece of fabric is sewn across the back of the neck. That is the moon patch. ' +
+    'It covers the neck seam, so the inside looks clean and finished. Premium streetwear T-shirts often have one. The photos above show it in both colours.</p>\n' +
+    '<h2>What does ' + gsm + ' GSM mean?</h2>\n' +
+    '<p>GSM is the weight of the fabric in grams per square metre. Everyday T-shirts are usually 160–180 GSM. At ' + gsm + ' GSM this is a heavyweight fabric, and the heaviest of our oversized T-shirts.</p>\n' +
+    '<p>For an oversized T-shirt the weight matters: heavier fabric falls straight and holds the wide, boxy shape instead of clinging to the body. It is less see-through in White, and it feels thick and premium in the hand.</p>\n' +
+    '<h2>260 GSM or 240 GSM: which should you buy?</h2>\n' +
+    (s240 ? '<p>Both are oversized, drop-shoulder and 100% cotton terry. The ' + gsm + ' GSM one is about ' + Math.round((gsm - 240) / 240 * 100) + '% heavier per square metre, has the moon patch and the extra sizes. ' +
+      'The ' + esc(s240.name) + ' has one price for every size (' + esc(priceLine(s240)) + ') and ' + s240.colors.length + ' colours. Here is the price side by side:</p>\n' + vs240 +
+      '<ul><li><b>Pick ' + gsm + ' GSM</b> for a heavier, premium feel, the moon patch, Black or White, or the extra-small and extra-large sizes.</li>' +
+      '<li><b>Pick ' + esc(s240.name) + '</b> when you need more colours or one flat price across sizes. See the <a href="/p/Dropshoulders.html">240 GSM guide</a>.</li></ul>\n' : '') +
+    '<h2>All our oversized T-shirts</h2>\n' +
+    '<p>Bulk prices are per piece for ' + moq + '+ pieces, before 5% GST.</p>\n' +
+    compareTable(list, p.slug) +
+    '<ul>' +
+    (light ? '<li><b>' + esc(light.name) + '</b>: lightest and lowest price (' + esc(priceLine(light)) + '), good for summer and budget orders.</li>' : '') +
+    (mid ? '<li><b>' + esc(mid.name) + '</b>: a step heavier (' + esc(priceLine(mid)) + ').</li>' : '') +
+    (s240 ? '<li><b>' + esc(s240.name) + '</b>: heavyweight with the most colours (' + s240.colors.length + ').</li>' : '') +
+    (acid ? '<li><b>' + esc(acid.name) + '</b>: the washed, faded look (<a href="/p/AcidWashTshirt.html">acid wash guide</a>).</li>' : '') +
+    '<li><b>' + esc(p.name) + '</b>: the heaviest, with a moon patch, in ' + esc(joinAnd(p.colors)) + '.</li>' +
+    '</ul>\n' +
+    '<h2>Terry loopknit and bio-wash: what you are buying</h2>\n' +
+    '<p>Our catalogue lists it as: ' + esc(p.description) + '. Terry, also called loopknit, is knitted with small loops on the inside and a smooth face on the outside. ' +
+    'The loops give the T-shirt its weight and body without making it stiff, and the smooth outside gives your print a clean, even surface.</p>\n' +
+    '<p>Bio-wash is an enzyme wash done after dyeing. It takes off the loose fibres on the surface, so the T-shirt feels soft from the first wear and stays smoother after washing.</p>\n' +
+    '<h2>Printing on ' + gsm + ' GSM</h2>\n<ul>' +
+    '<li><b>DTF</b>: works on 100% cotton, on Black and White alike, because the transfer carries its own white base. We print DTF sheets too: <a href="https://dtf.bulkplaintshirt.com/">order DTF prints</a>. They come as a separate parcel from the T-shirts.</li>' +
+    '<li><b>Screen printing</b>: the thick, stable fabric gives a smooth base. On Black, plan a white under-base, which adds one screen.</li>' +
+    '<li><b>DTG</b>: brightest on White. Black needs a pre-treatment first.</li>' +
+    '<li><b>Embroidery and puff print</b>: heavy fabric holds stitches and raised prints better than a thin T-shirt.</li>' +
+    '</ul>\n<p class="note">Always test your print on one sample piece before a bulk run.</p>\n' +
+    '<h2>Who buys ' + gsm + ' GSM oversized T-shirts</h2>\n<ul>' +
+    '<li><b>Streetwear and clothing brands</b> that want a heavy, premium blank under their own name.</li>' +
+    '<li><b>Printing businesses</b> doing DTF, screen print, DTG or embroidery for their customers.</li>' +
+    '<li><b>Companies, colleges and events</b> that want merchandise that feels expensive.</li>' +
+    '<li><b>Online sellers and resellers</b> on their own website, Instagram or marketplaces. We also ship <a href="/p/dropshipping.html">drop-shipping orders</a> straight to your customer.</li>' +
+    '</ul>\n' +
+    '<h2>How to check a ' + gsm + ' GSM blank before a bulk order</h2>\n<ul>' +
+    '<li>Order one sample piece first: it costs ' + esc(sample) + ' + GST.</li>' +
+    '<li>Feel both sides: smooth outside, small loops inside.</li>' +
+    '<li>Turn it inside out and look at the moon patch and the neck seam.</li>' +
+    '<li>Stretch the neck rib and let go: it should spring back flat.</li>' +
+    '<li>Wash it once, then measure the chest and length against the size chart above.</li>' +
+    '<li>Print your real design on it before you print the whole run.</li>' +
+    '</ul>\n' +
+    '<h2>Mistakes to avoid</h2>\n<ul>' +
+    '<li><b>Judging by GSM alone.</b> Two T-shirts of the same GSM can feel different: terry (loopknit) and single jersey drape differently. Ask what the fabric is.</li>' +
+    '<li><b>Forgetting that the price changes by size.</b> Check the price table above when you plan an order with many XL, XXL or XXXL pieces.</li>' +
+    '<li><b>Skipping the sample.</b> One piece tells you more about fabric, fit and print than any photo.</li>' +
+    '<li><b>Promising sizes before checking stock.</b> Check the <a href="/delhi-stock.html">live stock</a> for every colour and size before you take your customer\'s order.</li>' +
+    '</ul>\n' +
+    '<h2>Care tips for your customers</h2>\n<ul>' +
+    '<li>Wash inside out in cold water.</li>' +
+    '<li>Dry in shade, not in a hot dryer.</li>' +
+    '<li>Iron inside out, and never iron directly on the print.</li>' +
+    '<li>Wash Black and White apart for the first few washes.</li>' +
+    '</ul>\n' +
+    '<h2>How to order</h2>\n<ol>' +
+    '<li>Open the <a href="' + shop + '">' + esc(p.name) + ' table on our website</a> (bulkplaintshirt.com, same as sale91.com) and type the pieces for each colour and size.</li>' +
+    '<li>Reach ' + moq + ' pieces in total: you can mix products, colours and sizes. For one piece, choose the sample.</li>' +
+    '<li>Enter your pincode: the website shows the delivery options and the delivery date for it.</li>' +
+    '<li>Pay at checkout. Every order gets a GST bill.</li>' +
+    '</ol>\n' +
+    deliveryHtml() +
+    '<h2>Questions buyers ask</h2>\n' + faqHtml + '\n' +
+    '<h2>More guides</h2>\n<ul>' + related + '<li><a href="/catalog/">Full catalogue with live rates</a></li></ul>\n' +
+    '</main>\n' +
+    footerHtml();
+}
+
 function generateGuides(ctx) {
   var bySlug = {};
   ctx.products.forEach(function (p) { bySlug[p.slug] = p; });
@@ -1328,7 +1579,7 @@ function generateGuides(ctx) {
       g._photos = g.photos.filter(function (ph) { return p.colors.indexOf(ph[2].split(',')[0].trim()) >= 0; });
       if (!g._photos.length) throw new Error('guides.js: no photo of a listed colour for ' + g.out);
     }
-    var html = (g.kind === 'sublimation' ? renderSublimation : g.kind === 'hoodie' ? renderHoodie : g.kind === 'kidshoodie' ? renderKidsHoodie : g.kind === 'acid' ? renderAcid : render)(g, p, list, bySlug, ctx.sizeCharts);
+    var html = (g.kind === 'sublimation' ? renderSublimation : g.kind === 'hoodie' ? renderHoodie : g.kind === 'kidshoodie' ? renderKidsHoodie : g.kind === 'acid' ? renderAcid : g.kind === 'os260' ? renderOs260 : render)(g, p, list, bySlug, ctx.sizeCharts);
     var out = path.join(__dirname, 'guides', g.out);
     fs.mkdirSync(path.dirname(out), { recursive: true });
     fs.writeFileSync(out, html);
