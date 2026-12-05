@@ -228,7 +228,7 @@ if (!fs.existsSync(pDir)) fs.mkdirSync(pDir);
 // and a visible line carry sample + 5% GST rounded up, exactly as the website checkout (new.js Math.ceil(x * 5 / 100)).
 // Rolled out product by product: INCL_GST_SLUGS lists the switched ones; null = every product.
 var GARMENT_GST_PCT = 5;
-var INCL_GST_SLUGS = { 'sublimation-t-shirt': 1, 'kids-round-neck': 1 };
+var INCL_GST_SLUGS = null;
 var MERCHANT_EXCLUDE = { 'shorts': 'regular Shorts are not on the website since the Lot Sale (only "Sale: Shorts")' };
 function inMerchantFeed(p) { return !p.hidden && !MERCHANT_EXCLUDE[p.slug]; }
 function inclGst(p) { return inMerchantFeed(p) && (!INCL_GST_SLUGS || !!INCL_GST_SLUGS[p.slug]); }
