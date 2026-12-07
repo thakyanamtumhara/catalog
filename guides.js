@@ -152,6 +152,31 @@ var GUIDES = [
       ['/p/AcidWashTshirt.html', 'Acid wash oversized T-shirts: buyer guide'],
       ['/p/index.html', 'All buyer guides']
     ]
+  },
+  {
+    kind: 'biowash',
+    out: 'p/true-bio-rneck.html',
+    updated: '2026-12-07',
+    main: 'true-biowash-round-neck',
+    second: 'biowash-round-neck',
+    also: ['biowash-round-neck'],
+    crumb: 'Bio wash T-shirts',
+    tab: 'True Bio Rneck',
+    tab2: 'Bio Rneck',
+    wa: 'Hi, I want bio wash T-shirts',
+    carton: 10,
+    linkText: 'Read the full bio wash T-shirt buyer guide: what bio wash is, True Biowash vs Biowash vs Non Bio, price by size, size chart and delivery',
+    compare: ['true-biowash-round-neck', 'biowash-round-neck', 'non-bio-round-neck', 'sublimation-t-shirt'],
+    photos: [['true-biowash-round-neck', 11, 'Black, True Biowash'], ['true-biowash-round-neck', 1, 'White, True Biowash'], ['true-biowash-round-neck', 8, 'Navy, True Biowash'],
+             ['true-biowash-round-neck', 12, 'Red, True Biowash'], ['true-biowash-round-neck', 6, 'Maroon, True Biowash'], ['true-biowash-round-neck', 10, 'Royal Blue, True Biowash'],
+             ['true-biowash-round-neck', 7, 'Mustard Yellow, True Biowash'], ['biowash-round-neck', 10, 'Black, Biowash'], ['biowash-round-neck', 7, 'White, Biowash'],
+             ['biowash-round-neck', 4, 'Navy, Biowash'], ['biowash-round-neck', 22, 'Off-white, Biowash']],
+    video: { src: '/ph/vid/true-bio-vs-bio-rneck-white.mp4', poster: '/ph/vid/true-bio-vs-bio-rneck-white.jpg', label: 'True Biowash and Biowash in White' },
+    related: [
+      ['/p/sublimation-t-shirts-wholesale.html', 'Sublimation T-shirts (polyester): buyer guide'],
+      ['/p/Dropshoulders.html', '240 GSM oversized drop-shoulder T-shirts: buyer guide'],
+      ['/p/index.html', 'All buyer guides']
+    ]
   }
 ];
 
@@ -1561,6 +1586,246 @@ function renderOs260(g, p, list, bySlug, sizeCharts) {
     footerHtml();
 }
 
+function sizePriceWords(p) {
+  var gr = p.tiers[0].priceGroups;
+  return gr.map(function (x) { return rs(x.price) + ' (sizes ' + x.label + ')'; }).join(' and ');
+}
+
+function biowashFaqs(g, p, q, bySlug, chart, gsm, fuzz) {
+  var moq = p.moq || 10;
+  var non = bySlug['non-bio-round-neck'], sub = bySlug['sublimation-t-shirt'], kids = bySlug['kids-round-neck'];
+  var chest = chartSpan(chart, /^chest$/i), len = chartSpan(chart, /^length$/i);
+  var diffs = p.sizes.map(function (sz, i) { return p.tiers[0].bulkPrices[i] - q.tiers[0].bulkPrices[q.sizes.indexOf(sz)]; });
+  var flat = diffs.every(function (d) { return d === diffs[0] && d > 0; });
+  return [
+    ['What is a bio wash T-shirt?',
+     'A cotton T-shirt whose fabric has had an enzyme wash, called bio wash or bio-polishing. The wash takes the loose, fuzzy fibre ends off the surface, so the T-shirt feels smoother and softer and shows less fuzz after washing.'],
+    ['What is the wholesale price of bio wash T-shirts?',
+     'Our ' + p.name + ' is ' + sizePriceWords(p) + ' and our ' + q.name + ' is ' + sizePriceWords(q) + ', per piece for ' + moq + ' pieces or more. GST 5% is extra and you get a GST bill.'],
+    ['What is the minimum order?',
+     moq + ' pieces. You can mix any products, colours and sizes to reach it.'],
+    ['Can I buy one piece as a sample first?',
+     'Yes. One sample piece costs ' + rs(p.samplePrice) + ' in ' + p.name + ' and ' + rs(q.samplePrice) + ' in ' + q.name + ', plus GST. Order one of each to feel the difference before a bulk order.'],
+    ['What is the difference between True Biowash and Biowash?',
+     'Both are ' + gsm + ' GSM, 100% cotton, regular fit round necks with a bio wash. ' + p.name + ' is supercombed cotton and comes in ' + p.colors.length + ' colours. ' + q.name + ' comes in ' + q.colors.length + ' colours' +
+     (flat ? ' and costs ' + rs(diffs[0]) + ' less per piece' : '') + '. ' + fuzz],
+    non ? ['What is the difference between bio wash and non bio wash T-shirts?',
+     'A non bio T-shirt has not had the enzyme wash, so more fuzz comes up on the surface. Our ' + non.name + ' is also a different fabric (' + fabricOf(non) + ') and is the lowest price at ' + priceLine(non) + '. Our two bio wash round necks are 100% cotton.'] : null,
+    ['Are bio wash T-shirts 100% cotton?',
+     'Ours are: ' + p.name + ' and ' + q.name + ' are both 100% cotton. Bio wash is a finish, not a fibre, so always ask a seller for the fabric composition too.'],
+    ['Which GSM are your bio wash round necks?',
+     gsm + ' GSM single jersey, the usual weight for a regular fit T-shirt. GSM means grams per square metre of fabric.'],
+    ['Which colours are available?',
+     p.name + ' has ' + p.colors.length + ' colours: ' + p.colors.join(', ') + '. ' + q.name + ' has ' + q.colors.length + ': ' + q.colors.join(', ') + '. The website shows which colours and sizes are in stock right now.'],
+    ['Which sizes do you have?',
+     'Sizes ' + p.sizes.join(', ') + '. The size is the chest in inches.' + (chest && len ? ' Length goes from ' + len.lo + ' to ' + len.hi + ' inches. See the size chart on this page.' : '')],
+    ['Can I print on bio wash T-shirts?',
+     'Yes. They are 100% cotton, so DTF, screen printing, DTG and embroidery all work. The smooth bio-washed surface gives a print a clean base. ' +
+     (sub ? 'Sublimation needs polyester, so for that use our ' + sub.name + ' (' + priceLine(sub) + ').' : 'Sublimation needs polyester, not cotton.')],
+    kids ? ['Do you have bio wash T-shirts for kids?',
+     'Yes. Our ' + kids.name + ' is the same True Biowash fabric in sizes ' + sizeSpan(kids.sizes) + ', at ' + priceLine(kids) + '.'] : null,
+    ['Is there a discount for full cartons?',
+     'Yes. A carton of round neck T-shirts is ' + g.carton + ' pieces. When every size of a colour in your order is a multiple of ' + g.carton + ', the website takes a per-piece discount off by itself at checkout.'],
+    ['How do you deliver?', DELIVERY_FAQ],
+    ['Can I visit the godown?', GODOWN_FAQ]
+  ].filter(Boolean);
+}
+
+function renderBiowash(g, p, list, bySlug, sizeCharts) {
+  var q = bySlug[g.second];
+  if (!q) throw new Error('guides.js: second product ' + g.second + ' missing from catalog data');
+  var url = HOST + '/' + g.out;
+  var moq = p.moq || 10;
+  var chart = sizeCharts[p.sizeChart];
+  var gsm = gsmOf(p) || 180;
+  var non = bySlug['non-bio-round-neck'], sub = bySlug['sublimation-t-shirt'], kids = bySlug['kids-round-neck'];
+  var shop = '/?tab=' + encodeURIComponent(g.tab), shop2 = '/?tab=' + encodeURIComponent(g.tab2);
+  var lo = Math.min(p.rate, q.rate), hi = Math.max(p.rateMax, q.rateMax);
+  var price = range(lo, hi) + '/pc';
+  var sample = range(Math.min(p.samplePrice, q.samplePrice), Math.max(p.samplePriceMax, q.samplePriceMax));
+  var fuzz = 'How we explain it to buyers: on a non-bio T-shirt fuzz comes up on the surface, on Biowash it is much less, and on True Biowash it does not come.';
+
+  var title = 'Bio Wash T-Shirts Wholesale India: ' + price + ', ' + gsm + ' GSM Cotton Round Neck | BulkPlainTshirt.com';
+  var desc = 'Blank bio wash T-shirts wholesale: ' + gsm + ' GSM 100% cotton regular fit round necks in True Biowash (' + p.colors.length + ' colours) and Biowash (' + q.colors.length +
+    ' colours), sizes ' + sizeSpan(p.sizes) + '. ' + price + ' + GST for ' + moq + '+ pcs, sample ' + sample + '. Ships from our Delhi godown.';
+  var photos = g.photos.filter(function (ph) {
+    var owner = bySlug[ph[0]];
+    return owner && owner.colors.indexOf(ph[2].split(',')[0].trim()) >= 0;
+  });
+  if (!photos.length) throw new Error('guides.js: no photo of a listed colour for ' + g.out);
+  var images = photos.map(function (ph) { return HOST + '/catalog/images/' + ph[0] + '/' + ph[1] + '.webp'; });
+  var faqs = biowashFaqs(g, p, q, bySlug, chart, gsm, fuzz);
+  var waText = encodeURIComponent(g.wa);
+
+  var ld = [
+    {
+      '@context': 'https://schema.org', '@type': 'Product',
+      name: 'Bio Wash Round Neck T-Shirts (blank): ' + p.name + ' and ' + q.name, sku: p.nickname || p.slug,
+      description: p.description, material: '100% Cotton',
+      brand: { '@type': 'Brand', name: 'Sale91' },
+      image: images,
+      offers: {
+        '@type': 'AggregateOffer', url: url, priceCurrency: 'INR',
+        lowPrice: lo.toFixed(2), highPrice: hi.toFixed(2), offerCount: (p.colors.length + q.colors.length) * p.sizes.length,
+        itemCondition: 'https://schema.org/NewCondition',
+        eligibleQuantity: { '@type': 'QuantitativeValue', minValue: moq, unitCode: 'C62' },
+        seller: { '@id': HOST + '/#business' }
+      }
+    },
+    {
+      '@context': 'https://schema.org', '@type': 'FAQPage',
+      mainEntity: faqs.map(function (x) { return { '@type': 'Question', name: x[0], acceptedAnswer: { '@type': 'Answer', text: x[1] } }; })
+    },
+    {
+      '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: HOST + '/' },
+        { '@type': 'ListItem', position: 2, name: 'Buyer guides', item: HOST + '/p/index.html' },
+        { '@type': 'ListItem', position: 3, name: g.crumb, item: url }
+      ]
+    },
+    {
+      '@context': 'https://schema.org', '@type': 'WebPage', '@id': url, url: url, name: title, description: desc,
+      dateModified: g.updated, isPartOf: { '@id': HOST + '/#website' }, about: { '@id': HOST + '/#business' }
+    }
+  ];
+
+  var chestRow = chart && chart.rows.filter(function (r) { return /^chest$/i.test(r.label); })[0];
+  var lenRow = chart && chart.rows.filter(function (r) { return /^length$/i.test(r.label); })[0];
+  var nonCol = non && non.sizes.join() === p.sizes.join();
+  var sizeRows = p.sizes.map(function (sz, i) {
+    return '<tr><th>' + esc(sz) + '</th><td>' + rs(p.tiers[0].bulkPrices[i]) + '</td><td>' + rs(q.tiers[0].bulkPrices[q.sizes.indexOf(sz)]) + '</td>' +
+      (nonCol ? '<td>' + rs(non.tiers[0].bulkPrices[i]) + '</td>' : '') +
+      (chestRow ? '<td>' + chestRow.values[i] + '"</td>' : '') + (lenRow ? '<td>' + lenRow.values[i] + '"</td>' : '') + '</tr>';
+  }).join('');
+  var priceTable = '<div class="tbl"><table><tr><th>Size</th><th>' + esc(p.name) + '</th><th>' + esc(q.name) + '</th>' + (nonCol ? '<th>' + esc(non.name) + '</th>' : '') +
+    (chestRow ? '<th>Chest</th>' : '') + (lenRow ? '<th>Length</th>' : '') + '</tr>' + sizeRows + '</table></div>';
+  var costRows = [10, 50, 100, 500].map(function (n) {
+    return '<tr><td>' + n + ' pcs</td><td>' + inr(p.rate * n * 1.05) + '</td><td>' + inr(q.rate * n * 1.05) + '</td></tr>';
+  }).join('');
+  var baseLabel = p.tiers[0].priceGroups[0].label;
+
+  function swatches(x) {
+    return x.colors.map(function (c, i) {
+      return '<li><span class="sw" style="background:' + esc(x.colorCodes[i] || '#ccc') + '"></span>' + esc(c) + '</li>';
+    }).join('');
+  }
+  var gallery = photos.map(function (ph, i) {
+    return '<figure><img src="/catalog/images/' + ph[0] + '/' + ph[1] + '.webp" width="600" height="600" alt="' + esc('Blank bio wash round neck T-shirt: ' + ph[2]) + '"' +
+      (i < 2 ? '' : ' loading="lazy"') + ' decoding="async"><figcaption>' + esc(ph[2]) + '</figcaption></figure>';
+  }).join('');
+  var faqHtml = faqs.map(function (x) { return '<details><summary>' + esc(x[0]) + '</summary><p>' + esc(x[1]) + '</p></details>'; }).join('');
+  var related = g.related.map(function (r) { return '<li><a href="' + r[0] + '">' + esc(r[1]) + '</a></li>'; }).join('');
+  var alsoBio = Object.keys(bySlug).map(function (s) { return bySlug[s]; }).filter(function (x) {
+    return !x.hidden && /bio\s*-?\s*wash/i.test(x.description) && x.slug !== p.slug && x.slug !== q.slug && !(kids && x.slug === kids.slug);
+  });
+
+  return headHtml(title, desc, url, images[0], ld) +
+    topHeader(waText) +
+    '<main class="wrap">\n' +
+    '<p class="crumbs"><a href="/">Home</a> › <a href="/p/index.html">Buyer guides</a> › ' + esc(g.crumb) + '</p>\n' +
+    '<h1>Bio Wash T-Shirts Wholesale in India</h1>\n' +
+    '<p class="lede">Blank bio wash round neck T-shirts in ' + gsm + ' GSM, 100% cotton, regular fit, in two grades: ' + esc(p.name) + ' (' + p.colors.length + ' colours) and ' + esc(q.name) + ' (' + q.colors.length +
+    ' colours). Shipped from our Delhi godown. Buy from ' + moq + ' pieces, or one sample piece first; the website shows live stock.</p>\n' +
+    '<div class="price"><div class="pill"><b>' + esc(priceLine(p)) + '</b><span>' + esc(p.name) + ' · ' + moq + '+ pcs · GST 5% extra</span></div>' +
+    '<div class="pill"><b>' + esc(priceLine(q)) + '</b><span>' + esc(q.name) + ' · ' + moq + '+ pcs · GST 5% extra</span></div>' +
+    '<div class="pill"><b>' + esc(sample) + '</b><span>one sample piece</span></div></div>\n' +
+    '<div class="cta"><a class="btn main" href="' + shop + '">Order True Biowash</a><a class="btn main" href="' + shop2 + '">Order Biowash</a>' +
+    '<a class="btn alt" href="/delhi-stock.html">See live stock</a><a class="btn alt" href="' + WA + waText + '">WhatsApp ' + PHONE_DISPLAY + '</a></div>\n' +
+    '<p class="note">Prices, colours and sizes on this page come from our live catalogue. Guide updated ' + prettyDate(g.updated) + '.</p>\n' +
+    '<div class="gal">' + gallery + '</div>\n' +
+    '<h2>What is bio wash?</h2>\n' +
+    '<p>Bio wash is an enzyme wash for cotton fabric, also called bio-polishing. Cotton yarn has tiny loose fibre ends that stand up from the surface of the fabric. ' +
+    'In a bio wash, enzymes take those loose ends off. The fabric itself stays cotton: bio wash is a finish, not a different fibre.</p>\n' +
+    '<p>What you get is a T-shirt with a cleaner, smoother surface that feels soft from the first wear and shows less fuzz after washing. ' +
+    'That is why brands and printers ask for bio wash blanks: the surface stays cleaner after washing, and a print sits on a smooth base.</p>\n' +
+    '<h2>Our bio wash round necks: the two grades</h2>\n<div class="tbl"><table class="cmp">' +
+    '<tr><th></th><th>' + esc(p.name) + ' (' + esc(p.nickname || '') + ')</th><th>' + esc(q.name) + ' (' + esc(q.nickname || '') + ')</th></tr>' +
+    '<tr><th>Fabric</th><td>' + esc(p.description) + '</td><td>' + esc(q.description) + '</td></tr>' +
+    '<tr><th>Weight</th><td>' + gsm + ' GSM</td><td>' + (gsmOf(q) || gsm) + ' GSM</td></tr>' +
+    '<tr><th>Fit</th><td>' + esc(fitOf(p)) + '</td><td>' + esc(fitOf(q)) + '</td></tr>' +
+    '<tr><th>Colours</th><td>' + p.colors.length + '</td><td>' + q.colors.length + '</td></tr>' +
+    '<tr><th>Sizes</th><td>' + esc(p.sizes.join(', ')) + '</td><td>' + esc(q.sizes.join(', ')) + '</td></tr>' +
+    '<tr><th>Bulk price</th><td>' + esc(sizePriceWords(p)) + '</td><td>' + esc(sizePriceWords(q)) + '</td></tr>' +
+    '<tr><th>Sample</th><td>1 piece for ' + esc(rs(p.samplePrice)) + ' + GST</td><td>1 piece for ' + esc(rs(q.samplePrice)) + ' + GST</td></tr>' +
+    '<tr><th>Minimum order</th><td colspan="2">' + moq + ' pieces · mix any products, colours and sizes</td></tr>' +
+    '<tr><th>Ships from</th><td colspan="2">Our godown in Khanpur, New Delhi · GST bill with every order</td></tr>' +
+    '</table></div>\n' +
+    '<p>' + fuzz + '</p>\n' +
+    (g.video ? '<p>' + esc(g.video.label) + ' on video:</p><video controls preload="none" playsinline poster="' + g.video.poster + '"><source src="' + g.video.src + '" type="video/mp4"></video>\n' : '') +
+    '<h2>Price by size</h2>\n' +
+    '<p>Per piece for ' + moq + ' pieces or more, before 5% GST. The size is the chest in inches.</p>\n' + priceTable +
+    '<h3>What an order costs, with GST</h3>\n' +
+    '<div class="tbl"><table><tr><th>Order (sizes ' + esc(baseLabel) + ')</th><th>' + esc(p.name) + '</th><th>' + esc(q.name) + '</th></tr>' + costRows + '</table></div>\n' +
+    '<p class="note">Before delivery and before the full-carton discount: when every size of a colour is a multiple of ' + g.carton + ' pieces, the website takes a per-piece discount off by itself. Checkout shows your exact total.</p>\n' +
+    '<h2>Colours</h2>\n<h3>' + esc(p.name) + ': ' + p.colors.length + ' colours</h3>\n<ul class="colors">' + swatches(p) + '</ul>\n' +
+    '<h3>' + esc(q.name) + ': ' + q.colors.length + ' colours</h3>\n<ul class="colors">' + swatches(q) + '</ul>\n' +
+    '<p>The website shows which colours and sizes are in stock right now: <a href="/delhi-stock.html">live stock</a>.</p>\n' +
+    '<h2>Size chart</h2>\n' + sizeChartTable(chart, ': ') +
+    '<p class="note">Regular fit. The size number is the chest in inches. Measure a T-shirt you like and compare it with this chart.</p>\n' +
+    '<h2>Bio wash vs non bio wash</h2>\n' +
+    '<p>Our regular fit round necks in one table. Bulk prices are per piece for ' + moq + '+ pieces, before 5% GST.</p>\n' +
+    compareTableRegular(list, p.slug) +
+    '<ul>' +
+    '<li><b>' + esc(p.name) + '</b>: supercombed 100% cotton with a bio wash, ' + p.colors.length + ' colours, ' + esc(priceLine(p)) + '. The pick when the T-shirt carries your own brand.</li>' +
+    '<li><b>' + esc(q.name) + '</b>: 100% cotton with a bio wash, ' + q.colors.length + ' colours, ' + esc(priceLine(q)) + '.</li>' +
+    (non ? '<li><b>' + esc(non.name) + '</b>: ' + esc(fabricOf(non)) + ', no bio wash, ' + non.colors.length + ' colours, the lowest price at ' + esc(priceLine(non)) + '. The pick for budget and one-time orders.</li>' : '') +
+    (sub ? '<li><b>' + esc(sub.name) + '</b>: polyester, made for sublimation printing (<a href="/p/sublimation-t-shirts-wholesale.html">sublimation guide</a>).</li>' : '') +
+    '</ul>\n' +
+    '<h2>What ' + gsm + ' GSM means</h2>\n' +
+    '<p>GSM is the weight of the fabric in grams per square metre. ' + gsm + ' GSM single jersey is the usual weight for a regular fit T-shirt: light enough for the whole year, heavy enough to take a print. ' +
+    'For a heavier, oversized T-shirt see our <a href="/p/Dropshoulders.html">240 GSM guide</a>.</p>\n' +
+    '<h2>Printing on bio wash T-shirts</h2>\n<ul>' +
+    '<li><b>DTF</b>: works on 100% cotton in every colour, because the transfer carries its own white base. We print DTF sheets too: <a href="https://dtf.bulkplaintshirt.com/">order DTF prints</a>. They come as a separate parcel from the T-shirts.</li>' +
+    '<li><b>Screen printing</b>: the smooth surface gives a clean base. On dark colours, plan a white under-base, which adds one screen.</li>' +
+    '<li><b>DTG</b>: brightest on White and light colours. Dark colours need a pre-treatment first.</li>' +
+    '<li><b>Embroidery</b>: works for small chest logos; use a backing on ' + gsm + ' GSM fabric.</li>' +
+    '<li><b>Sublimation</b>: not for cotton. It needs polyester' + (sub ? ', so use our ' + esc(sub.name) + ' for that' : '') + '.</li>' +
+    '</ul>\n<p class="note">Always test your print on one sample piece before a bulk run.</p>\n' +
+    '<h2>Who buys bio wash T-shirts</h2>\n<ul>' +
+    '<li><b>Printing businesses</b> doing DTF, screen print or DTG for their customers.</li>' +
+    '<li><b>Clothing brands</b> that sell regular fit T-shirts under their own name.</li>' +
+    '<li><b>Companies, schools, colleges and events</b> that need the same T-shirt in many sizes and colours.</li>' +
+    '<li><b>Online sellers and resellers</b> on their own website, Instagram or marketplaces. We also ship <a href="/p/dropshipping.html">drop-shipping orders</a> straight to your customer.</li>' +
+    '</ul>\n' +
+    '<h2>How to check a bio wash blank before a bulk order</h2>\n<ul>' +
+    '<li>Order one sample piece of each grade first: ' + esc(rs(p.samplePrice)) + ' and ' + esc(rs(q.samplePrice)) + ' + GST.</li>' +
+    '<li>Hold the fabric against the light and look across the surface: a bio-washed fabric looks clean, with very little fuzz.</li>' +
+    '<li>Feel it: it should be smooth and soft, not rough.</li>' +
+    '<li>Stretch the neck rib and let go: it should spring back flat.</li>' +
+    '<li>Wash it once, look at the surface again, then measure the chest and length against the size chart above.</li>' +
+    '<li>Print your real design on it before you print the whole run.</li>' +
+    '</ul>\n' +
+    '<h2>Mistakes to avoid</h2>\n<ul>' +
+    '<li><b>Buying on price alone.</b> ' + (non ? 'Our ' + esc(non.name) + ' costs less, but it is a different fabric (' + esc(fabricOf(non)) + ') with no bio wash. ' : '') + 'Compare the same fabric and finish.</li>' +
+    '<li><b>Taking "bio wash" as the whole answer.</b> It is a finish. Ask for the fabric composition and the GSM too.</li>' +
+    '<li><b>Skipping the sample.</b> One piece of each grade tells you more than any photo.</li>' +
+    '<li><b>Promising colours before checking stock.</b> Check the <a href="/delhi-stock.html">live stock</a> for every colour and size before you take your customer\'s order.</li>' +
+    '</ul>\n' +
+    '<h2>Care tips for your customers</h2>\n<ul>' +
+    '<li>Wash inside out in cold water.</li>' +
+    '<li>Dry in shade, not in a hot dryer.</li>' +
+    '<li>Iron inside out, and never iron directly on the print.</li>' +
+    '<li>Wash dark and light colours apart for the first few washes.</li>' +
+    '</ul>\n' +
+    ((kids || alsoBio.length) ? '<h2>Other bio wash blanks we sell</h2>\n<ul>' +
+      (kids ? '<li><a href="/catalog/p/' + kids.slug + '/">' + esc(kids.name) + '</a>: the same True Biowash fabric for children, sizes ' + esc(sizeSpan(kids.sizes)) + ', ' + esc(priceLine(kids)) + '.</li>' : '') +
+      alsoBio.map(function (x) {
+        return '<li><a href="/catalog/p/' + x.slug + '/">' + esc(x.name) + '</a>: ' + esc(x.description) + ', ' + esc(priceLine(x)) + '.</li>';
+      }).join('') + '</ul>\n' : '') +
+    '<h2>How to order</h2>\n<ol>' +
+    '<li>Open <a href="' + shop + '">' + esc(p.name) + '</a> or <a href="' + shop2 + '">' + esc(q.name) + '</a> on our website (bulkplaintshirt.com, same as sale91.com) and type the pieces for each colour and size.</li>' +
+    '<li>Reach ' + moq + ' pieces in total: you can mix products, colours and sizes. For one piece, choose the sample.</li>' +
+    '<li>Enter your pincode: the website shows the delivery options and the delivery date for it.</li>' +
+    '<li>Pay at checkout. Every order gets a GST bill.</li>' +
+    '</ol>\n' +
+    deliveryHtml() +
+    '<h2>Questions buyers ask</h2>\n' + faqHtml + '\n' +
+    '<h2>More guides</h2>\n<ul>' + related + '<li><a href="/catalog/">Full catalogue with live rates</a></li></ul>\n' +
+    '</main>\n' +
+    footerHtml();
+}
+
 function generateGuides(ctx) {
   var bySlug = {};
   ctx.products.forEach(function (p) { bySlug[p.slug] = p; });
@@ -1579,7 +1844,7 @@ function generateGuides(ctx) {
       g._photos = g.photos.filter(function (ph) { return p.colors.indexOf(ph[2].split(',')[0].trim()) >= 0; });
       if (!g._photos.length) throw new Error('guides.js: no photo of a listed colour for ' + g.out);
     }
-    var html = (g.kind === 'sublimation' ? renderSublimation : g.kind === 'hoodie' ? renderHoodie : g.kind === 'kidshoodie' ? renderKidsHoodie : g.kind === 'acid' ? renderAcid : g.kind === 'os260' ? renderOs260 : render)(g, p, list, bySlug, ctx.sizeCharts);
+    var html = (g.kind === 'sublimation' ? renderSublimation : g.kind === 'hoodie' ? renderHoodie : g.kind === 'kidshoodie' ? renderKidsHoodie : g.kind === 'acid' ? renderAcid : g.kind === 'os260' ? renderOs260 : g.kind === 'biowash' ? renderBiowash : render)(g, p, list, bySlug, ctx.sizeCharts);
     var out = path.join(__dirname, 'guides', g.out);
     fs.mkdirSync(path.dirname(out), { recursive: true });
     fs.writeFileSync(out, html);

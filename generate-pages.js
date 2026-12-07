@@ -177,7 +177,10 @@ function normalizeTiers(product, slug) {
 }
 
 var GUIDE_FOR = {};
-require('./guides.js').GUIDES.forEach(function (g) { GUIDE_FOR[g.main] = { url: 'https://www.bulkplaintshirt.com/' + g.out, text: g.linkText || ('Read the full ' + g.gsm + ' GSM buyer guide: size chart, colours, GSM comparison and delivery') }; });
+require('./guides.js').GUIDES.forEach(function (g) {
+  var link = { url: 'https://www.bulkplaintshirt.com/' + g.out, text: g.linkText || ('Read the full ' + g.gsm + ' GSM buyer guide: size chart, colours, GSM comparison and delivery') };
+  [g.main].concat(g.also || []).forEach(function (slug) { GUIDE_FOR[slug] = link; });
+});
 
 var products = [];
 CATALOG_DATA.categories.forEach(function (cat) {
