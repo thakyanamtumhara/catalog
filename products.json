@@ -763,8 +763,8 @@
         {
           "name": "Women Rneck",
           "slug": "women-rneck",
-          "description": "Women's Round Neck T-shirt, Lycra, Premium Quality Red Label Fabric",
-          "gsm": 0,
+          "description": "Women's Round Neck T-shirt, 180gsm, Lycra, Premium Quality Red Label Fabric",
+          "gsm": 180,
           "bulkPriceFrom": 170,
           "bulkPriceTo": 170,
           "moq": 10,

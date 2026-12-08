@@ -239,7 +239,7 @@ const CATALOG_DATA = {
           slug: "women-rneck",
           id: "roundneck-tees-4",
           nickname: "Women",
-          description: "Women's Round Neck T-shirt, Lycra, Premium Quality Red Label Fabric",
+          description: "Women's Round Neck T-shirt, 180gsm, Lycra, Premium Quality Red Label Fabric",
           sizeChart: "womenrneck",
           rate: 170,
           samplePrice: 209,
