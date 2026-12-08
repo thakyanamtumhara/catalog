@@ -75,6 +75,7 @@ function esc(str) {
 }
 
 function materialOf(d) {
+  if (/lycra/i.test(d)) return 'Cotton Lycra';
   if (/100% cotton/i.test(d)) return '100% Cotton';
   if (/polyester/i.test(d) && !/\d+%\s*cotton/i.test(d)) return /cotton feel/i.test(d) ? 'Cotton-feel Polyester' : 'Polyester';
   return '88% Cotton, 12% Polyester';

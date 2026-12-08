@@ -84,6 +84,15 @@ var SIZE_CHARTS = {
       { label: "Height", values: [18, 19, 20, 21, 22] },
       { label: "Inseam", values: [5, 5.25, 5.5, 5.75, 6] }
     ]
+  },
+  womenrneck: {
+    title: "Women Round Neck (Lycra)",
+    sizes: ["S", "M", "L", "XL", "XXL"],
+    rows: [
+      { label: "Chest", values: [36, 38, 40, 42, 44] },
+      { label: "Waist", values: [34, 36, 38, 40, 42] },
+      { label: "Length", values: [23, 24, 25, 26, 27] }
+    ]
   }
 };
 

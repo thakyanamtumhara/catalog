@@ -230,6 +230,25 @@ const CATALOG_DATA = {
           sizes: ["36", "38", "40", "42", "44", "46"],
           bulkPrices: [107, 107, 107, 107, 112, 112],
           catalogUrl: "https://docs.google.com/presentation/d/1ru4nIzCmrIIZInYCBpBasU9wxbF4gPYb89OF_zc89jw/pub?start=false&loop=false&delayms=3000"
+        },
+        {
+          name: "Women Rneck", shipKg: 0.2,
+          videos: [
+            { src: "/ph/vid/women-rneck-4-colours.mp4", poster: "/ph/vid/women-rneck-4-colours.jpg" }
+          ],
+          slug: "women-rneck",
+          id: "roundneck-tees-4",
+          nickname: "Women",
+          description: "Women's Round Neck T-shirt, Lycra, Premium Quality Red Label Fabric",
+          sizeChart: "womenrneck",
+          rate: 170,
+          samplePrice: 209,
+          moq: 10,
+          colors: ["Baby Pink", "Rose Pink", "Light Brown", "Peach"],
+          colorCodes: ["#E46C9A", "#F5A1AC", "#D7D1BF", "#F57E6F"],
+          imageFiles: [1,2,3,4],
+          sizes: ["S", "M", "L", "XL", "XXL"],
+          bulkPrices: [170, 170, 170, 170, 170]
         }
       ]
     },

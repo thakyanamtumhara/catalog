@@ -173,6 +173,7 @@ function generatePriceTable(products) {
     'sublimation-t-shirt': 'Cotton Feel Polyester',
     'premium-polo': '100% Cotton Honeycomb',
     'cotton-polo': '88% Cotton, 12% Polyester',
+    'women-rneck': 'Cotton Lycra',
   };
 
   for (const p of products) {

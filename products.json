@@ -759,6 +759,69 @@
           "imageCount": 15,
           "catalogUrl": "https://www.bulkplaintshirt.com/catalog/p/non-bio-round-neck/",
           "imageBaseUrl": "https://www.bulkplaintshirt.com/catalog/images/non-bio-round-neck/"
+        },
+        {
+          "name": "Women Rneck",
+          "slug": "women-rneck",
+          "description": "Women's Round Neck T-shirt, Lycra, Premium Quality Red Label Fabric",
+          "gsm": 0,
+          "bulkPriceFrom": 170,
+          "bulkPriceTo": 170,
+          "moq": 10,
+          "samplePriceFrom": 209,
+          "samplePriceTo": 209,
+          "sizes": [
+            "S",
+            "M",
+            "L",
+            "XL",
+            "XXL"
+          ],
+          "rates": [
+            {
+              "colors": [
+                "Baby Pink",
+                "Rose Pink",
+                "Light Brown",
+                "Peach"
+              ],
+              "colorCodes": [
+                "#E46C9A",
+                "#F5A1AC",
+                "#D7D1BF",
+                "#F57E6F"
+              ],
+              "pricePerSize": {
+                "S": 170,
+                "M": 170,
+                "L": 170,
+                "XL": 170,
+                "XXL": 170
+              },
+              "priceBands": [
+                {
+                  "sizes": "S–XXL",
+                  "price": 170
+                }
+              ],
+              "samplePrice": 209
+            }
+          ],
+          "colors": [
+            "Baby Pink",
+            "Rose Pink",
+            "Light Brown",
+            "Peach"
+          ],
+          "colorCodes": [
+            "#E46C9A",
+            "#F5A1AC",
+            "#D7D1BF",
+            "#F57E6F"
+          ],
+          "imageCount": 5,
+          "catalogUrl": "https://www.bulkplaintshirt.com/catalog/p/women-rneck/",
+          "imageBaseUrl": "https://www.bulkplaintshirt.com/catalog/images/women-rneck/"
         }
       ]
     },
