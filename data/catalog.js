@@ -234,7 +234,7 @@ const CATALOG_DATA = {
         {
           name: "Women Rneck", shipKg: 0.2,
           videos: [
-            { src: "/ph/vid/women-rneck-4-colours.mp4", poster: "/ph/vid/women-rneck-4-colours.jpg" }
+            { src: "/ph/vid/women-rneck-4-colours-180gsm.mp4", poster: "/ph/vid/women-rneck-4-colours-180gsm.jpg" }
           ],
           slug: "women-rneck",
           id: "roundneck-tees-4",
