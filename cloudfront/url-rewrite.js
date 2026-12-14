@@ -50,6 +50,9 @@ function handler(event) {
         // 26-Oct-2026: auto-written post with made-up costs (0 clicks since Mar-2026)
         // goes to the real hoodie + sweatshirt guide, which shows live rates.
         '/p/rs-120-sweatshirt-vs-rs-180-hoodie-profit-breakdown-shocks.html': '/p/plainhoodie.html',
+        // 14-Dec-2026: hand-made page for a colour line we do not sell (old prices,
+        // made-up reviews, 0 clicks in 28 days) goes to the Rate Card.
+        '/p/cloud-dancer-tshirts.html': '/catalog/',
 
         // Catalog: three winter SKUs merged into one product each, because the
         // same garment at two colour rates was reading as two products. Both the
