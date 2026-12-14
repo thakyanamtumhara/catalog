@@ -130,6 +130,28 @@ function upsertDtfBlock(filePath, d) {
   console.log(`  ${d ? 'Updated' : 'Removed'} the DTF block in ${path.basename(filePath)}`);
 }
 
+const GUIDE_HEADING = '### Buyer Guides (one page per product: live price, size chart, colours, how to order)';
+
+function guideLines() {
+  const guides = require(path.join(ROOT, 'guides.js')).GUIDES;
+  return [GUIDE_HEADING].concat(guides.map(g => `* **${g.crumb || g.gsm + ' GSM oversized T-shirts'}:** https://www.bulkplaintshirt.com/${g.out}`));
+}
+
+function upsertGuideBlock(filePath) {
+  let lines = fs.readFileSync(filePath, 'utf-8').split('\n');
+  const old = lines.indexOf(GUIDE_HEADING);
+  if (old !== -1) {
+    let end = old + 1;
+    while (end < lines.length && !lines[end].startsWith('#')) end++;
+    lines.splice(old, end - old);
+  }
+  const at = lines.findIndex(l => /^## \d+\. Helpful Articles & Blog Posts/.test(l));
+  if (at === -1) throw new Error('No "Helpful Articles & Blog Posts" section in ' + filePath);
+  lines.splice(at + 1, 0, ...guideLines());
+  fs.writeFileSync(filePath, lines.join('\n'));
+  console.log(`  Updated the buyer guides block in ${path.basename(filePath)}`);
+}
+
 // A ₹5 or ₹10 step at the biggest sizes is normal and does not widen the quoted
 // rate; a colour tier or a real ladder does. The per-size detail column beside it
 // stays exact.
@@ -522,6 +544,7 @@ function main() {
   replaceSectionBody(path.join(ROOT, 'llms.txt'), 'Cost Breakdown Examples', generateCostExamples(products));
   replaceSectionBody(path.join(ROOT, 'llms.txt'), 'Seasonal Highlights', generateSeasonal(products));
   upsertDtfBlock(path.join(ROOT, 'llms.txt'), dtf);
+  upsertGuideBlock(path.join(ROOT, 'llms.txt'));
   updateLastUpdated(path.join(ROOT, 'llms.txt'));
 
   // Update llms-full.txt
@@ -533,6 +556,7 @@ function main() {
   replaceSectionBody(path.join(ROOT, 'llms-full.txt'), 'Seasonal Highlights', generateSeasonal(products));
   replaceSectionBody(path.join(ROOT, 'llms-full.txt'), 'Detailed Size Charts', generateSizeCharts(products, readSizeCharts()));
   upsertDtfBlock(path.join(ROOT, 'llms-full.txt'), dtf);
+  upsertGuideBlock(path.join(ROOT, 'llms-full.txt'));
   updateLastUpdated(path.join(ROOT, 'llms-full.txt'));
 
   // Update products.json
