@@ -340,7 +340,7 @@ function rateBlockHtml(product) {
   var html = '<div class="rate-block">';
   html += '<div class="rate-head">' +
     '<span class="rate-head-title">Bulk rate per piece</span>' +
-    '<span class="rate-head-moq">Min ' + (product.moq || 10) + ' pcs</span>' +
+    '<span class="rate-head-moq">' + (product.moq || 10) + '+ pcs</span>' +
     '</div>';
 
   // The grid
@@ -387,7 +387,7 @@ function rateBlockHtml(product) {
     html += '</div>';
   });
 
-  html += '<div class="rate-foot">Minimum ' + (product.moq || 10) + ' pcs — mix any colours, sizes and products. GST 5% extra. Under ' + (product.moq || 10) + ' pcs the 1-pc sample rate applies.</div>';
+  html += '<div class="rate-foot">Bulk rate from ' + (product.moq || 10) + ' pcs in any mix of colours, sizes and products. 1 to ' + ((product.moq || 10) - 1) + ' pcs: the sample rate. GST 5% extra.</div>';
   html += '</div>';
   return html;
 }
@@ -779,7 +779,7 @@ function openProduct(productId, skipPush) {
       '<a class="cta-order" href="' + orderUrl + '" target="_blank" rel="noopener">' +
         (isDtf
           ? '<b>Order DTF</b><small>' + barRate + '/metre + GST ' + product.gstPercent + '%</small>'
-          : '<b>Order now</b><small>' + barRate + '/pc · min ' + (product.moq || 10) + ' pcs</small>') +
+          : '<b>Order now</b><small>' + barRate + '/pc for ' + (product.moq || 10) + '+ · 1 pc ok</small>') +
       '</a>';
   }
 

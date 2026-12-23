@@ -1476,69 +1476,6 @@
           "imageCount": 5,
           "catalogUrl": "https://www.bulkplaintshirt.com/catalog/p/kids-round-neck/",
           "imageBaseUrl": "https://www.bulkplaintshirt.com/catalog/images/kids-round-neck/"
-        },
-        {
-          "name": "Shorts",
-          "slug": "shorts",
-          "description": "240gsm, Terry cotton/Loopknit Heavy Gauge, 100% Cotton Supercombed Premium Quality Red Lable Fabric, (Zipper Left and Right pocket, 1 back pocket)",
-          "gsm": 240,
-          "bulkPriceFrom": 217,
-          "bulkPriceTo": 217,
-          "moq": 10,
-          "samplePriceFrom": 261,
-          "samplePriceTo": 261,
-          "sizes": [
-            "XS",
-            "S",
-            "M",
-            "L",
-            "XL"
-          ],
-          "rates": [
-            {
-              "colors": [
-                "Black",
-                "Off-white",
-                "Lavender",
-                "Beige"
-              ],
-              "colorCodes": [
-                "#222222",
-                "#FAF5E4",
-                "#C4B7D5",
-                "#D4C5A9"
-              ],
-              "pricePerSize": {
-                "XS": 217,
-                "S": 217,
-                "M": 217,
-                "L": 217,
-                "XL": 217
-              },
-              "priceBands": [
-                {
-                  "sizes": "XS–XL",
-                  "price": 217
-                }
-              ],
-              "samplePrice": 261
-            }
-          ],
-          "colors": [
-            "Black",
-            "Off-white",
-            "Lavender",
-            "Beige"
-          ],
-          "colorCodes": [
-            "#222222",
-            "#FAF5E4",
-            "#C4B7D5",
-            "#D4C5A9"
-          ],
-          "imageCount": 9,
-          "catalogUrl": "https://www.bulkplaintshirt.com/catalog/p/shorts/",
-          "imageBaseUrl": "https://www.bulkplaintshirt.com/catalog/images/shorts/"
         }
       ]
     }

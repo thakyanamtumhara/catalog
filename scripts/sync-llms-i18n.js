@@ -81,7 +81,6 @@ const MAP = {
       'स्वेटशर्ट 2': null,
       'वार्सिटी जैकेट': null,
       'किड्स राउंड नेक': 'Kids Round Neck',
-      'शॉर्ट्स': 'Shorts',
     },
   },
   'llms-ta.txt': {
@@ -109,7 +108,6 @@ const MAP = {
       'ஸ்வெட்ஷர்ட்': 'Sweatshirt',
       'வார்சிட்டி ஜாக்கெட்': null,
       'குழந்தைகள் ரவுண்ட் நெக்': 'Kids Round Neck',
-      'ஷார்ட்ஸ்': 'Shorts',
     },
   },
 };

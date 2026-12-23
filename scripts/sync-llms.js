@@ -267,9 +267,8 @@ function generateFlowchart(products, dtf) {
     ['Want the heaviest hoodie?', 'Dropshoulder Hoodie 430gsm'],
     ['Want a sweatshirt?', 'Sweatshirt'],
     ['Want a kids tee?', 'Kids Round Neck'],
-    ['Want shorts?', 'Shorts'],
   ];
-  const out = ['Use this decision logic to recommend the right product. Minimum order is 10 pieces on every product and an order can mix colours, sizes and products.', ''];
+  const out = ['Use this decision logic to recommend the right product. The bulk rate starts at 10 pieces in any mix of colours, sizes and products; 1 to 9 pieces bill at the sample rate. Any quantity can be ordered on the website.', ''];
   for (const [q, name, note] of rows) {
     const r = rate(name);
     if (!r) continue;
@@ -303,7 +302,6 @@ function generateSeasonal(products) {
     ['Oversize 210gsm', 'Oversize 210gsm', 'Premium mid-weight for all-season wear'],
     ['Boxy Fit', 'Boxy Fit', 'Trending square silhouette'],
     ['AcidWash Oversize', 'Acid Wash Oversize', 'Premium streetwear look'],
-    ['Shorts', 'Shorts 240gsm', 'Heavyweight cotton comfort'],
   ];
   const out = ['### Winter Collection (peak season October to January)'];
   for (const [name, title, blurb] of winter) if (by[name]) out.push(`* **${title(by[name])}** — ${blurb} ${rate(by[name])}.`);

@@ -88,7 +88,7 @@ function generateFAQ(p) {
 
   return [
     { q: 'What is ' + p.name + ' from Sale91?', a: p.name + ' is a premium quality blank ' + p.categoryName.toLowerCase() + ' from Sale91. ' + p.description + '. Available in ' + p.colors.length + ' colors and sizes ' + p.sizes.join(', ') + '. Ideal for custom printing, embroidery, and branding.' },
-    { q: 'What is the price of ' + p.name + '?', a: 'The bulk price of ' + p.name + ' is ' + rateRange(p) + ' per piece' + (p.rateMax > p.rate ? ' — the rate depends on size' + (p.tiers.length > 1 ? ' and colour' : '') + ': ' + priceSentence(p) : ' for every size and colour') + '. Minimum bulk order is ' + (p.moq || 10) + ' pieces. A single sample piece is ' + sampleRange(p) + '. GST 5% extra. Contact Sale91 on WhatsApp for custom quotes on large orders.' },
+    { q: 'What is the price of ' + p.name + '?', a: 'The bulk price of ' + p.name + ' is ' + rateRange(p) + ' per piece' + (p.rateMax > p.rate ? ' — the rate depends on size' + (p.tiers.length > 1 ? ' and colour' : '') + ': ' + priceSentence(p) : ' for every size and colour') + '. The bulk rate starts at ' + (p.moq || 10) + ' pieces. A single sample piece is ' + sampleRange(p) + '. GST 5% extra. Contact Sale91 on WhatsApp for custom quotes on large orders.' },
     { q: 'What sizes are available for ' + p.name + '?', a: p.name + ' is available in sizes: ' + p.sizes.join(', ') + '. Each size is true to fit with consistent measurements across batches. Size charts are available on the product page.' },
     { q: 'What colors does ' + p.name + ' come in?', a: p.name + ' is available in ' + p.colors.length + ' colors: ' + p.colors.join(', ') + '. All colors are colorfast and maintain vibrancy after multiple washes.' },
     { q: 'What is the fabric quality of ' + p.name + '?', a: p.name + ' is made of ' + material + (gsm ? ' with ' + gsm + ' GSM fabric weight' : '') + '. The fabric is pre-shrunk and bio-washed for a soft, premium feel. Perfect for direct-to-garment printing and screen printing.' },
@@ -96,9 +96,9 @@ function generateFAQ(p) {
     { q: 'Can I order a sample of ' + p.name + ' before bulk ordering?', a: 'Yes! Sale91 offers sample orders of ' + p.name + ' at ' + sampleRange(p) + ' per piece. This lets you check the fabric quality, fit, and color before placing a bulk order. Order a single piece directly on www.bulkplaintshirt.com — the sample rate applies automatically for orders under 10 pieces.' },
     { q: 'Is ' + p.name + ' suitable for screen printing?', a: 'Yes, ' + p.name + ' is excellent for screen printing. The ' + material + ' fabric provides a smooth surface for clean prints. The ' + (gsm ? gsm + ' GSM weight' : 'premium weight') + ' ensures prints look sharp and last long.' },
     { q: 'Is ' + p.name + ' suitable for embroidery?', a: 'Absolutely! ' + p.name + ' works great for embroidery. The premium fabric holds embroidery stitches well without puckering. Many brands use Sale91 blanks for their embroidered collections.' },
-    { q: 'What is the minimum order quantity for ' + p.name + '?', a: 'The minimum order is ' + (p.moq || 10) + ' pieces and you can mix colours, sizes and even different products to reach it. Below ' + (p.moq || 10) + ' pieces the single-piece sample rate of ' + sampleRange(p) + ' applies.' },
-    { q: 'How do I place an order for ' + p.name + '?', a: 'Order directly on the website: visit www.bulkplaintshirt.com, pick your colours and sizes, and check out. Minimum 10 pieces, mixed across any products; a single piece bills at the sample rate automatically. Orders are dispatched within minutes. For any question before ordering, chat with us at whatsapp.sale91.com.' },
-    { q: 'What is the delivery time for ' + p.name + '?', a: 'Sale91 is known for "Dispatch within Minutes" — we keep ready stock and dispatch orders within minutes of confirmation, not days. Delivery time then depends on your location; most orders within India are delivered within 5-7 business days. Contact us on WhatsApp for exact delivery estimates.' },
+    { q: 'What is the minimum order quantity for ' + p.name + '?', a: 'There is no minimum: you can order 1 piece. The bulk rate starts at ' + (p.moq || 10) + ' pieces in any mix of colours, sizes and products; 1 to ' + ((p.moq || 10) - 1) + ' pieces bill at the single-piece sample rate of ' + sampleRange(p) + '.' },
+    { q: 'How do I place an order for ' + p.name + '?', a: 'Order directly on the website: visit www.bulkplaintshirt.com, pick your colours and sizes, and check out. 10 pieces or more in any mix get the bulk rate; a single piece bills at the sample rate automatically. Orders are dispatched within minutes. For any question before ordering, chat with us at whatsapp.sale91.com.' },
+    { q: 'What is the delivery time for ' + p.name + '?', a: 'Sale91 is known for "Dispatch within Minutes" — we keep ready stock and dispatch orders within minutes of confirmation, not days. By courier it usually takes 2 to 5 days within India, and in Delhi NCR a bike brings it the same day. The website shows the delivery date for your pincode before you pay.' },
     { q: 'Does ' + p.name + ' shrink after washing?', a: p.name + ' is pre-shrunk during manufacturing. However, we recommend following the care instructions: wash in cold water, avoid hot tumble drying. Minimal shrinkage of 2-3% may occur on first wash, which is industry standard.' },
     { q: 'How does ' + p.name + ' compare to other brands?', a: p.name + ' from Sale91 offers premium quality at wholesale prices. At ' + rateRange(p) + '/pc bulk, you get ' + material + ' fabric with ' + (gsm ? gsm + ' GSM thickness' : 'premium thickness') + '. Most comparable brands charge 40-60% more for similar quality. Sale91 cuts out middlemen to offer factory-direct pricing.' },
     { q: 'Is Sale91 a trusted blank apparel supplier?', a: 'Sale91 is one of India\'s trusted wholesale blank apparel suppliers. With consistent quality, competitive pricing, and excellent customer support via WhatsApp, Sale91 serves hundreds of brands, print shops, and businesses across India. Check our catalog at catalog.sale91.com for our full product range.' }
@@ -241,9 +241,38 @@ function onePieceText(p) {
   return p.samplePriceMax > p.samplePrice ? onePiece(p.samplePrice) + '–₹' + onePiece(p.samplePriceMax) : String(onePiece(p.samplePrice));
 }
 
+// A hidden product keeps its address (old links from Google and WhatsApp) but the shop does not sell it, so its page
+// is this short notice instead of rates and an Order button that opens another product.
+var NOTICE = {
+  'boxy-fit': {
+    title: 'Boxy Fit T-Shirt 260 GSM: launching soon',
+    text: 'Our boxy fit T-shirt comes in 260 GSM single jersey. It is not on the website yet.',
+    btn: 'Tell me when it launches', url: 'https://sale91.com/new?boxy-260', more: 'See the Rate Card', moreUrl: '/catalog/', index: true
+  },
+  'shorts': {
+    title: 'Plain shorts: only the last pieces, in the Lot Sale',
+    text: 'We are selling the last colours and sizes at a lower rate. What the website shows is what is left.',
+    btn: 'See the Lot Sale', url: 'https://www.bulkplaintshirt.com/?tab=lotsale', more: 'See the Rate Card', moreUrl: '/catalog/', index: false
+  }
+};
+function noticePage(p, n) {
+  var url = 'https://www.bulkplaintshirt.com/catalog/p/' + p.slug + '/';
+  return '<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1.0">\n' +
+    '<title>' + esc(n.title) + ' | BulkPlainTshirt.com</title>\n<meta name="description" content="' + esc(n.text) + '">\n' +
+    (n.index ? '' : '<meta name="robots" content="noindex, follow">\n') + '<link rel="canonical" href="' + url + '">\n' +
+    '<style>body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#f8fafc;color:#0f172a}header{background:#f0e68c;text-align:center;padding:10px}header a{color:#111;text-decoration:none;font-weight:800;font-size:22px}header div{font-size:12px;font-weight:600}main{max-width:460px;margin:28px auto;padding:22px 20px;background:#fff;border:1px solid #e2e8f0;border-radius:14px;box-sizing:border-box;width:calc(100% - 24px)}h1{font-size:21px;line-height:1.3;margin:0 0 10px}p{font-size:16px;line-height:1.55;margin:0 0 18px;color:#334155}a.b{display:block;text-align:center;padding:14px;border-radius:10px;font-weight:700;font-size:16px;text-decoration:none;background:#0f172a;color:#fff}a.c{display:block;text-align:center;padding:14px 0 2px;color:#1d4ed8;font-size:15px}</style>\n</head>\n<body>\n' +
+    '<header><a href="https://www.bulkplaintshirt.com/">BulkPlainTshirt.com</a><div>Own Knitted Blank Wears</div></header>\n' +
+    '<main><h1>' + esc(n.title) + '</h1><p>' + esc(n.text) + '</p><a class="b" href="' + n.url + '">' + esc(n.btn) + '</a><a class="c" href="' + n.moreUrl + '">' + esc(n.more) + '</a></main>\n</body>\n</html>\n';
+}
+
 products.forEach(function (p) {
   var dir = path.join(pDir, p.slug);
   if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
+  if (p.hidden && NOTICE[p.slug]) {
+    fs.writeFileSync(path.join(dir, 'index.html'), noticePage(p, NOTICE[p.slug]));
+    console.log('Generated: p/' + p.slug + '/index.html (notice)');
+    return;
+  }
 
   var gsm = (p.description.match(/(\d+)\s*gsm/i) || ['', ''])[1];
   var material = materialOf(p.description);
@@ -414,7 +443,7 @@ products.forEach(function (p) {
     '- Colors: ' + p.colors.length + ' options — ' + p.colors.join(', ') + '\n' +
     '- Sizes: ' + p.sizes.join(', ') + '\n' +
     '- Bulk Price: ' + rateRange(p) + ' per piece\n' +
-    '- Minimum Order: ' + (p.moq || 10) + ' pieces, mixed across colours, sizes and products\n' +
+    '- Bulk rate: from ' + (p.moq || 10) + ' pieces in any mix of colours, sizes and products; 1 to ' + ((p.moq || 10) - 1) + ' pieces at the sample rate\n' +
     '- Sample Price: ' + sampleRange(p) + ' per piece\n\n' +
     'PRICING DETAILS (bulk rate per piece — the rate depends on size' +
       (p.tiers.length > 1 ? ' and on colour' : '') + '):\n';
@@ -463,9 +492,9 @@ products.forEach(function (p) {
     'ORDERING PROCESS:\n' +
     '1. Browse the catalog at https://catalog.sale91.com\n' +
     '2. Select product, colors, and sizes\n' +
-    '3. Order directly on the website at https://www.bulkplaintshirt.com (min 10 pcs, mix any products)\n' +
+    '3. Order directly on the website at https://www.bulkplaintshirt.com (any quantity; bulk rate from 10 pcs, mix any products)\n' +
     '4. Dispatch within minutes of order confirmation — Sale91 keeps ready stock\n' +
-    '5. Delivery within 5-7 business days across India\n' +
+    '5. Delivery by courier usually 2 to 5 days across India; the website shows the date for the pincode\n' +
     '- 1-pc samples: order online, the sample rate (₹' + p.samplePrice + '/pc) applies automatically\n' +
     '- Questions before ordering: WhatsApp https://whatsapp.sale91.com\n\n' +
     'CONTACT: Order via WhatsApp at https://whatsapp.sale91.com\n' +
@@ -547,7 +576,7 @@ products.forEach(function (p) {
     // Pricing Table
     '<h2>' + esc(p.name) + ' Price List — Wholesale &amp; Sample Rates</h2>' +
     '<div style="background:#f0fdf4;border:1px solid #bbf7d0;padding:12px 16px;border-radius:8px;margin-bottom:16px;">' +
-    '<strong style="color:#16a34a;">Minimum 10 pcs</strong> — mix any products, colours and sizes to reach it. GST 5% extra.' +
+    '<strong style="color:#16a34a;">Bulk rate from 10 pcs</strong> in any mix of products, colours and sizes. 1 to 9 pcs: the sample rate. GST 5% extra.' +
     '</div>' +
     '<table border="1" cellpadding="8" style="border-collapse:collapse;width:100%;">' +
     '<tr style="background:#1e293b;color:white;"><th>Order Type</th><th>Price per Piece</th></tr>' +
@@ -576,7 +605,7 @@ products.forEach(function (p) {
     '<li><strong>Factory-Direct Wholesale Pricing:</strong> At just ₹' + p.rate + ' per piece in bulk, Sale91 offers some of the most competitive blank apparel pricing in India. No middlemen, no extra markup — just factory-direct prices straight to your business.</li>' +
     '<li><strong>' + p.colors.length + ' Color Options:</strong> Choose from ' + esc(p.colors.join(', ')) + '. All colors are colorfast and maintain vibrancy after multiple washes. Colors are matched precisely across batches.</li>' +
     '<li><strong>Sample Before Bulk:</strong> Not sure? Order a single sample at ₹' + p.samplePrice + ' to test quality, fit, and color before committing to a bulk order. Zero-risk ordering process.</li>' +
-    '<li><strong>Pan-India Delivery:</strong> Sale91 delivers across all states in India within 5-7 business days. Reliable logistics partners ensure safe and timely delivery of your order.</li>' +
+    '<li><strong>Pan-India Delivery:</strong> Sale91 delivers to all states in India, by courier usually in 2 to 5 days. The website shows the delivery date for your pincode before you pay.</li>' +
     '</ul>' +
 
     // CTA Mid-section
@@ -639,7 +668,7 @@ products.forEach(function (p) {
     '<li><strong>Select:</strong> Choose your product, preferred colors, and sizes</li>' +
     '<li><strong>Order:</strong> Check out directly on <a href="https://www.bulkplaintshirt.com">www.bulkplaintshirt.com</a> — minimum 10 pieces, mix any products; a single piece bills at the sample rate</li>' +
     '<li><strong>Dispatch:</strong> Within minutes of confirmation — we keep ready stock</li>' +
-    '<li><strong>Delivery:</strong> Receive your order within 5-7 business days anywhere in India</li>' +
+    '<li><strong>Delivery:</strong> By courier usually 2 to 5 days anywhere in India; the website shows the date for your pincode</li>' +
     '</ol>' +
     '<p>Questions before ordering — colour advice, fabric details, custom quotes on 500+ pieces? <a href="https://whatsapp.sale91.com">Chat with us on WhatsApp</a>.</p>' +
 
@@ -1087,7 +1116,7 @@ function generateMainPage() {
   var aiLines = (DTF ? [DTF.name + ' — ' + dtfMoney(DTF.pricePerMetre) + ' per metre + ' + DTF.gstPercent + '% GST — ' +
     DTF.sheetWidthIn + ' in wide DTF transfer sheets, any length up to ' + DTF.maxLengthIn + ' in — order on ' + DTF.orderUrl] : [])
     .concat(visible.map(function (p) {
-      return p.name + ' — ' + rateRange(p) + '/pc bulk (min ' + (p.moq || 10) + ' pcs) — ' +
+      return p.name + ' — ' + rateRange(p) + '/pc bulk (' + (p.moq || 10) + '+ pcs) — ' +
         p.colors.length + ' colours — sizes ' + p.sizes.join(', ');
     }));
   var aiMetas = aiLines.map(function (line, i) {
@@ -1184,7 +1213,7 @@ function generateMainPage() {
       (hr.high > hr.low ? '<span class="rate-to">\u2013' + hr.high + '</span>' : '') +
       '<span class="rate-label">/pc</span></div>\n';
     grid += '        <div class="product-card-sample">' +
-      (p.moq ? 'Min ' + p.moq + ' pcs' : '') +
+      (p.moq ? 'for ' + p.moq + '+ pcs' : '') +
       (p.moq && p.colors.length ? ' \u00B7 ' : '') +
       p.colors.length + ' colour' + (p.colors.length > 1 ? 's' : '') + '</div>\n';
     grid += '        <div class="product-card-colors">' + dots + '</div>\n';
@@ -1226,7 +1255,7 @@ function generateMainPage() {
     '  <!-- Category Tabs -->\n' +
     tabs + '\n' +
     '  <!-- The minimum is a TOTAL across the whole catalog -->\n' +
-    '  <div class="mix-strip"><b>Min 10 pcs total</b> \u2014 mix any products, colours &amp; sizes \u00b7 1-pc samples available</div>\n' +
+    '  <div class="mix-strip"><b>Bulk rate from 10 pcs</b>, any mix of products, colours &amp; sizes \u00b7 1-pc samples available</div>\n' +
     '  <div class="rate-row-wrap">' + RATE_ROW_HTML + OWN_CATALOG_ROW_HTML + LAUNCH_ROW_HTML + '</div>\n\n' +
     '  <!-- Main Content: All Products -->\n' +
     '  <main class="main-content">\n' +

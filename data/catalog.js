@@ -494,6 +494,7 @@ const CATALOG_DATA = {
         },
         {
           name: "Shorts", shipKg: 0.25,
+          hidden: true,
           mainImage: "m2",
           id: "kids-and-more-1",
           nickname: "Shorts",
