@@ -117,7 +117,7 @@ var GUIDES = [
   {
     kind: 'acid',
     out: 'p/AcidWashTshirt.html',
-    updated: '2026-12-03',
+    updated: '2026-12-23',
     main: 'acidwash-oversize',
     crumb: 'Acid wash T-shirts',
     tab: 'AcidWash OS',
@@ -1285,6 +1285,23 @@ function renderAcid(g, p, list, bySlug, sizeCharts) {
     '<h2>Black acid wash</h2>\n' +
     '<p>Black is the colour most people search for in acid wash. Washed black does not stay jet black: it turns a charcoal grey with darker and lighter patches, the classic vintage band-T-shirt look. ' +
     'White and light prints stand out well on it. If you want a solid, deep black instead, choose the plain ' + (plain ? '<a href="/p/Dropshoulders.html">' + esc(plain.name) + '</a> (' + esc(priceLine(plain)) + ')' : '240 GSM oversized T-shirt') + '.</p>\n' +
+    (function () {
+      var sp = function (c, re) {
+        var r = c && c.rows.filter(function (x) { return re.test(x.label); })[0];
+        return r ? [Math.min.apply(null, r.values), Math.max.apply(null, r.values)] : null;
+      };
+      var rn = sizeCharts.roundneck;
+      var oc = sp(chart, /^chest$/i), osh = sp(chart, /^shoulder$/i), ol = sp(chart, /^length$/i);
+      var rc = sp(rn, /^chest$/i), rsh = sp(rn, /^shoulder$/i);
+      if (!(oc && osh && ol && rc && rsh)) return '';
+      var r = function (a) { return a[0] + '–' + a[1] + ' in'; };
+      return '<h2>Oversized fit: chest, shoulder and length</h2>\n' +
+        '<p>' + esc(p.name) + ' is cut oversized, with a dropped shoulder: the shoulder seam sits down on the upper arm, not on the shoulder bone. ' +
+        'Across sizes ' + esc(sizeSpan(chart.sizes)) + ' the chest measures ' + r(oc) + ', the shoulder ' + r(osh) + ' and the length ' + r(ol) + '.</p>\n' +
+        '<p>Our regular-fit round neck T-shirts measure ' + r(rc) + ' at the chest and ' + r(rsh) + ' at the shoulder. ' +
+        'So the oversized cut is wider in the body and much wider across the shoulder, while the length grows only a little. That is what gives acid wash its boxy streetwear shape.</p>\n' +
+        '<p>To pick a size, measure a T-shirt your customer already likes, laid flat: chest from armpit to armpit, times two, and length from the top of the shoulder to the hem. Then choose the closest size in the chart above.</p>\n';
+    })() +
     '<h2>Unisex fit</h2>\n' +
     '<p>The oversized, drop-shoulder cut is meant to sit loose, so the same T-shirt works for men and women. For a looser or closer look, go one size up or down. ' +
     'Use the chest and length in the size chart to choose.</p>\n' +
