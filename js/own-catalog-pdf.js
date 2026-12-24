@@ -27,11 +27,11 @@
   var COLOUR_ALIAS = { biege: 'beige', charcol: 'charcoal', gray: 'grey' };
   var COLOUR_NAME = { beige: 'Beige', charcoal: 'Charcoal', grey: 'Grey', offwhite: 'Off-white' };
   var FALLBACK_HEX = {
-    black: '#222222', white: '#FFFFFF', navy: '#1E3A5F', red: '#DC143C', maroon: '#800020',
-    offwhite: '#FAF5E4', beige: '#D4C5A9', lavender: '#C4B7D5', brown: '#8B4513', rosepink: '#FF8FAB',
-    charcoal: '#36454F', armygreen: '#4B5320', powderblue: '#B0D4F1', royalblue: '#4169E1', sky: '#87CEEB',
-    grey: '#9E9E9E', bottlegreen: '#006A4E', mustardyellow: '#E1AD01', bhagwa: '#FF9933', babypink: '#F4C2C2',
-    sagegreen: '#9CAF88', orange: '#FF6B35'
+    black: '#222222', white: '#FFFFFF', navy: '#2B3558', red: '#DC143C', maroon: '#842A40',
+    offwhite: '#F3EEE0', beige: '#E4CB98', lavender: '#DDBCE0', brown: '#5F443E', rosepink: '#E5A9A3',
+    charcoal: '#4C4E53', armygreen: '#757A4B', powderblue: '#97D5E3', royalblue: '#2250B4', sky: '#86D8E8',
+    grey: '#BABEC2', bottlegreen: '#1F4F42', mustardyellow: '#E6A817', bhagwa: '#E8630C', babypink: '#F39CBB',
+    sagegreen: '#BFD8C0', orange: '#F75B02'
   };
 
   function slugify(t) {
