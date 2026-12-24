@@ -1185,7 +1185,7 @@ function generateMainPage() {
     var maxDots = Math.min(p.colorCodes.length, 6);
     for (var c = 0; c < maxDots; c++) {
       var cc = p.colorCodes[c].toUpperCase();
-      var border = (cc === '#FFFFFF' || cc === '#FAF5E4') ? 'border:1.5px solid #94a3b8;' : 'border:1.5px solid #e2e8f0;';
+      var border = (cc === '#FFFFFF' || cc === '#F3EEE0') ? 'border:1.5px solid #94a3b8;' : 'border:1.5px solid #e2e8f0;';
       dots += '<span class="color-dot-small" style="background:' + p.colorCodes[c] + ';' + border + '"></span>';
     }
     if (p.colorCodes.length > 6) {

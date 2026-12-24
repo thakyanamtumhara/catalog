@@ -298,7 +298,7 @@ function swatchDots(codes, limit) {
   var html = '';
   var n = limit ? Math.min(codes.length, limit) : codes.length;
   for (var i = 0; i < n; i++) {
-    var light = ['#FFFFFF', '#FAF5E4', '#D4C5A9', '#B0D4F1', '#87CEEB'].indexOf(codes[i].toUpperCase()) > -1;
+    var light = ['#FFFFFF', '#F3EEE0', '#E4CB98', '#97D5E3', '#86D8E8'].indexOf(codes[i].toUpperCase()) > -1;
     html += '<span class="color-dot-small' + (light ? ' cd-light' : '') + '" style="background:' + codes[i] + '"></span>';
   }
   return html;
@@ -379,7 +379,7 @@ function rateBlockHtml(product) {
       html += '<div class="rc-chips">';
       t.colors.forEach(function (c, ci) {
         var code = t.colorCodes[ci];
-        var light = ['#FFFFFF', '#FAF5E4', '#D4C5A9', '#B0D4F1', '#87CEEB'].indexOf(code.toUpperCase()) > -1;
+        var light = ['#FFFFFF', '#F3EEE0', '#E4CB98', '#97D5E3', '#86D8E8'].indexOf(code.toUpperCase()) > -1;
         html += '<span class="rc-chip"><span class="color-dot-small' + (light ? ' cd-light' : '') + '" style="background:' + code + '"></span>' + c + '</span>';
       });
       html += '</div>';
@@ -629,7 +629,7 @@ function openProduct(productId, skipPush) {
   // Color list with names
   var colorList = '';
   for (var c = 0; c < product.colors.length; c++) {
-    var border = (product.colorCodes[c].toUpperCase() === '#FFFFFF' || product.colorCodes[c].toUpperCase() === '#FAF5E4')
+    var border = (product.colorCodes[c].toUpperCase() === '#FFFFFF' || product.colorCodes[c].toUpperCase() === '#F3EEE0')
       ? 'border:2px solid #cbd5e1;' : 'border:2px solid #e2e8f0;';
     colorList += '<div class="color-swatch">' +
       '<span class="color-dot" style="background:' + product.colorCodes[c] + ';' + border + '"></span>' +
