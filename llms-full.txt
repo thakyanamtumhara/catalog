@@ -234,7 +234,7 @@ We are known for "Dispatch within Minutes".
 * **Pricing:** Wholesale rates apply.
     * **GST:** Prices are exclusive of GST. 5% GST is added at invoicing.
 * **Payment Terms:** Pay online (UPI, card, net banking). **Partial COD** on courier orders where the courier offers it: pay a part online now and the rest in cash on delivery (COD charge 5% of the cash part, minimum ₹70, plus GST). Pre-book orders are fully prepaid.
-* **Returns/Replacements:** We replace pieces solely for genuine manufacturing defects (e.g., holes).
+* **Returns/Replacements:** A piece with a genuine manufacturing defect (e.g., a hole) is replaced, and it does not need to be sent back. Goods the buyer does not want can be returned within 7 days if they are new and unopened: 80% of the product value is paid back, without tax and shipping.
 * **Bulk Discounts:** For orders above 1000+ pcs, contact us on WhatsApp for custom pricing.
 
 ---
@@ -312,7 +312,10 @@ A: Yes! Visit our Khanpur, South Delhi warehouse during visiting hours (Mon-Sat:
 ### Quality & Returns
 
 **Q: What if I receive defective pieces?**
-A: We replace pieces with genuine manufacturing defects (holes, tears, stitching defects). Contact us on WhatsApp with photos of the defective piece.
+A: We replace pieces with genuine manufacturing defects (holes, tears, stitching defects). Contact us on WhatsApp with photos of the defective piece. You do not need to send the piece back.
+
+**Q: Can I return goods I do not want?**
+A: Yes, within 7 days from the day you received them, if they are new, unopened and in the original packaging. We pay back 80% of the current value of the products; tax and shipping are not paid back. Tell us the reason on WhatsApp before you send them. Goods on clearance sale cannot be returned.
 
 **Q: Do your t-shirts shrink after washing?**
 A: No. Our biowash products are pre-shrunk during manufacturing. We guarantee no shrinkage and no color bleeding.
@@ -775,7 +778,7 @@ Use this decision logic to recommend the right product. The bulk rate starts at 
 * "Loopknit" = knitting method that creates loops on inside for softness
 * "Brushed" = fabric brushed on inside for fleece-like warmth (hoodies/sweatshirts)
 * Payment: online; Partial COD on courier orders (part now, rest on delivery; 5% COD charge, min ₹70)
-* Returns: Only for genuine manufacturing defects (holes, tears)
+* Returns: a defective piece (holes, tears) is replaced, no need to send it back; goods not wanted: within 7 days, new and unopened, 80% paid back
 * All products are plain (no print) — ready for custom printing, embroidery, or branding
 * Orders via WhatsApp: https://wa.me/919336695049
 * Orders via Website: https://www.bulkplaintshirt.com/

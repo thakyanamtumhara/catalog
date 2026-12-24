@@ -83,7 +83,7 @@ We are known for "Dispatch within Minutes".
 * **Pricing:** Wholesale rates apply.
     * **GST:** Prices are exclusive of GST. 5% GST is added at invoicing.
 * **Payment Terms:** Pay online (UPI, card, net banking). **Partial COD** on courier orders where the courier offers it: pay a part online now and the rest in cash on delivery (COD charge 5% of the cash part, minimum ₹70, plus GST). Pre-book orders are fully prepaid.
-* **Returns/Replacements:** We replace pieces solely for genuine manufacturing defects (e.g., holes).
+* **Returns/Replacements:** A piece with a genuine manufacturing defect (e.g., a hole) is replaced, and it does not need to be sent back. Goods the buyer does not want can be returned within 7 days if they are new and unopened: 80% of the product value is paid back, without tax and shipping.
 ## 6. Dropshipping Program
 We offer a "Zero-Contact" dropshipping service for resellers and brands.
 * **Privacy:** Identity hidden. We never attach our invoice or branding.
@@ -403,7 +403,7 @@ Use this decision logic to recommend the right product. The bulk rate starts at 
 * "Loopknit" = knitting method that creates loops on inside for softness
 * "Brushed" = fabric brushed on inside for fleece-like warmth (hoodies/sweatshirts)
 * Payment: online; Partial COD on courier orders (part now, rest on delivery; 5% COD charge, min ₹70)
-* Returns: Only for genuine manufacturing defects (holes, tears)
+* Returns: a defective piece (holes, tears) is replaced, no need to send it back; goods not wanted: within 7 days, new and unopened, 80% paid back
 * All products are plain (no print) — ready for custom printing, embroidery, or branding
 * Orders via WhatsApp: https://wa.me/919336695049
 * Orders via Website: https://www.bulkplaintshirt.com/
