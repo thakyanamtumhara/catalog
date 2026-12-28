@@ -81,8 +81,52 @@ function materialOf(d) {
   return '88% Cotton, 12% Polyester';
 }
 
+// `facts: true` in catalog.js = a product whose fabric mix is not known, or that the T-shirt wording below does not fit (Baggy
+// Pant, 29-Dec-2026). Its page says only what catalog.js holds. `preorder: true` = not in Delhi yet.
+function avail(p) { return 'https://schema.org/' + (p.preorder ? 'PreOrder' : 'InStock'); }
+var PREORDER_LINE = 'The stock is on the way to our Delhi godown. The website shows the day it reaches and takes pre-booking.';
+function sizeRowsText(p) {
+  var ch = SIZE_CHARTS[p.sizeChart];
+  if (!ch) return '';
+  return ch.sizes.map(function (s, i) {
+    return s + ': ' + ch.rows.map(function (r) { return r.label.toLowerCase() + ' ' + r.values[i]; }).join(', ');
+  }).join('; ') + ' (inches). ' + (ch.note || '');
+}
+function factsFAQ(p, gsm) {
+  var moq = p.moq || 10, one = moq - 1;
+  var out = [
+    { q: 'What is the price of the ' + p.name + '?', a: rateRange(p) + ' per piece for ' + moq + ' pieces or more in any mix of products, colours and sizes. 1 to ' + one + ' pieces: ' + sampleRange(p) + ' per piece. GST 5% extra.' },
+    { q: 'Which colours and sizes are there?', a: 'Colours: ' + p.colors.join(', ') + '. Sizes: ' + p.sizes.join(', ') + '. The website shows which sizes can be ordered or pre-booked today.' }
+  ];
+  if (gsm) out.push({ q: 'What is the GSM of the ' + p.name + '?', a: gsm + ' GSM.' });
+  var rows = sizeRowsText(p);
+  if (rows) out.push({ q: 'What are the measurements of the ' + p.name + '?', a: rows });
+  out.push({ q: 'Can I order 1 piece as a sample?', a: 'Yes. A single piece bills at the sample rate of ' + sampleRange(p) + ' on www.bulkplaintshirt.com.' });
+  if (p.preorder) out.push({ q: 'When can I get the ' + p.name + '?', a: PREORDER_LINE });
+  return out;
+}
+function factsContent(p, gsm, faq) {
+  var tab = 'https://www.bulkplaintshirt.com/?tab=' + encodeURIComponent(p.name);
+  var td = 'border="1" cellpadding="8" style="border-collapse:collapse;width:100%;"';
+  var ch = SIZE_CHARTS[p.sizeChart];
+  return '<div class="seo-content" style="padding:16px;max-width:800px;margin:0 auto;">' +
+    '<h2>' + esc(p.name) + '</h2><p>' + esc(p.description) + '.</p>' + (p.preorder ? '<p><strong>' + esc(PREORDER_LINE) + '</strong></p>' : '') +
+    '<h2>Price</h2><table ' + td + '><tr><th>Size</th><th>' + (p.moq || 10) + ' pcs or more, any mix</th><th>1 to ' + ((p.moq || 10) - 1) + ' pcs</th></tr>' +
+    p.sizes.map(function (s, i) { return '<tr><td>' + esc(s) + '</td><td>₹' + p.tiers[0].bulkPrices[i] + '</td><td>₹' + p.samplePrice + '</td></tr>'; }).join('') +
+    '</table><p>GST 5% extra. 1 piece including GST: ₹' + onePieceText(p) + '.</p>' +
+    (ch ? '<h2>Size chart (inches)</h2><table ' + td + '><tr><th>Size</th>' + ch.rows.map(function (r) { return '<th>' + esc(r.label) + '</th>'; }).join('') + '</tr>' +
+      ch.sizes.map(function (s, i) { return '<tr><td>' + esc(s) + '</td>' + ch.rows.map(function (r) { return '<td>' + r.values[i] + '</td>'; }).join('') + '</tr>'; }).join('') +
+      '</table>' + (ch.note ? '<p>' + esc(ch.note) + '</p>' : '') : '') +
+    '<h2>Questions</h2>' + faq.map(function (f) { return '<h3>' + esc(f.q) + '</h3><p>' + esc(f.a) + '</p>'; }).join('') +
+    '<p><a href="' + tab + '">Open the ' + esc(p.name) + ' on the website</a> | <a href="https://whatsapp.sale91.com">Questions? WhatsApp</a></p>' +
+    '<h2>Related Products from Sale91</h2><ul>' +
+    products.filter(function (o) { return o.slug !== p.slug && !o.hidden; }).map(function (o) { return '<li><a href="/catalog/p/' + o.slug + '/">' + esc(o.name) + '</a> — ₹' + o.rate + '/pc bulk</li>'; }).join('') +
+    '</ul></div>';
+}
+
 // Generate FAQ for a product
 function generateFAQ(p) {
+  if (p.facts) return factsFAQ(p, (p.description.match(/(\d+)\s*gsm/i) || ['', ''])[1]);
   var gsm = (p.description.match(/(\d+)\s*gsm/i) || ['', ''])[1];
   var material = materialOf(p.description);
 
@@ -198,6 +242,9 @@ CATALOG_DATA.categories.forEach(function (cat) {
       id: product.id || (cat.id + '-' + idx),
       aliases: product.aliases || [],
       hidden: product.hidden,
+      facts: product.facts,
+      preorder: product.preorder,
+      imageAlts: product.imageAlts,
       slug: slug,
       name: product.name,
       nickname: product.nickname,
@@ -233,9 +280,13 @@ if (!fs.existsSync(pDir)) fs.mkdirSync(pDir);
 // Rolled out product by product: INCL_GST_SLUGS lists the switched ones; null = every product.
 var GARMENT_GST_PCT = 5;
 var INCL_GST_SLUGS = null;
-var MERCHANT_EXCLUDE = { 'shorts': 'regular Shorts are not on the website since the Lot Sale (only "Sale: Shorts")' };
+var MERCHANT_EXCLUDE = {
+  'shorts': 'regular Shorts are not on the website since the Lot Sale (only "Sale: Shorts")',
+  // take this line out on the day the first lot is Delivered, with a real photo as the main picture
+  'baggy-pant': 'on pre-book until the first lot is in Delhi: the feed says in stock'
+};
 function inMerchantFeed(p) { return !p.hidden && !MERCHANT_EXCLUDE[p.slug]; }
-function inclGst(p) { return inMerchantFeed(p) && (!INCL_GST_SLUGS || !!INCL_GST_SLUGS[p.slug]); }
+function inclGst(p) { return (inMerchantFeed(p) || (p.facts && !p.hidden)) && (!INCL_GST_SLUGS || !!INCL_GST_SLUGS[p.slug]); }
 function onePiece(price) { return price + Math.ceil(price * GARMENT_GST_PCT / 100); }
 function onePieceText(p) {
   return p.samplePriceMax > p.samplePrice ? onePiece(p.samplePrice) + '–₹' + onePiece(p.samplePriceMax) : String(onePiece(p.samplePrice));
@@ -276,7 +327,8 @@ products.forEach(function (p) {
 
   var gsm = (p.description.match(/(\d+)\s*gsm/i) || ['', ''])[1];
   var material = materialOf(p.description);
-  var title = p.name + ' (' + p.nickname + ') — Blank ' + p.categoryName + ' Wholesale | Sale91';
+  var title = p.facts ? p.name + (gsm ? ' ' + gsm + ' GSM' : '') + ' Wholesale, ' + rateRange(p) + '/pc | Sale91'
+    : p.name + ' (' + p.nickname + ') — Blank ' + p.categoryName + ' Wholesale | Sale91';
   var desc = p.description + '. ₹' + p.rate + '/pc bulk, ₹' + p.samplePrice + ' sample. ' +
     p.colors.length + ' colors. Sizes: ' + p.sizes.join(', ') +
     '. Premium blank apparel at wholesale prices from sale91.com';
@@ -294,6 +346,7 @@ products.forEach(function (p) {
   }
   var canonicalUrl = SITE_DOMAIN + '/p/' + p.slug + '/';
 
+  if (p.facts) metaDesc = p.description + '. ' + rateRange(p) + '/pc for ' + (p.moq || 10) + '+ pcs, ' + sampleRange(p) + ' for 1 pc. ' + p.colors.join(', ') + ', ' + p.sizes.join(', ') + '.';
   var faqItems = generateFAQ(p);
 
   // Product JSON-LD. No aggregateRating and no review array: every page used to
@@ -359,6 +412,8 @@ products.forEach(function (p) {
     productLd.additionalProperty.push({ "@type": "PropertyValue", "name": "Bulk rate (minimum " + (p.moq || 10) + " pieces, GST extra)", "value": rateRange(p) + " per piece" });
   }
   if (allImageUrls.length) productLd.image = allImageUrls;
+  [].concat(productLd.offers).forEach(function (o) { o.availability = avail(p); });
+  if (p.facts) { delete productLd.material; productLd.name = p.name; }
 
   // Breadcrumb JSON-LD
   var breadcrumbLd = {
@@ -417,6 +472,8 @@ products.forEach(function (p) {
     '  <meta name="ai:website" content="https://www.bulkplaintshirt.com">\n' +
     '  <meta name="ai:trending" content="yes">\n' +
     '  <meta name="ai:product_1" content="' + esc(p.name) + ' - ' + esc(material) + (gsm ? ' ' + gsm + 'gsm' : '') + ' - INR ' + p.rate + '/pc bulk">\n';
+
+  if (p.facts) aiMetaTags = aiMetaTags.split('\n').filter(function (l) { return !/name="ai:(material|use_cases|target_audience|trending|color_description|product_1)"/.test(l); }).join('\n');
 
   // AI crawler permissions
   var aiCrawlerMeta =
@@ -529,7 +586,7 @@ products.forEach(function (p) {
     'Multiple Colors', 'Size Chart Reference', 'Quality Check', 'Warehouse Stock', 'Embroidery Sample'
   ];
   for (var ii = 0; ii < p.imageFiles.length; ii++) {
-    var altText = altVariations[ii % altVariations.length];
+    var altText = p.imageAlts ? p.imageAlts[ii] : altVariations[ii % altVariations.length];
     staticImagesHtml += '      <img src="/catalog/images/' + p.imageRefs[ii].dir + '/' + p.imageRefs[ii].file + '.webp" alt="' + esc(p.name) + ' - ' + altText + ' - Blank ' + esc(p.categoryName) + ' Wholesale Sale91" width="400" height="400" loading="lazy">\n';
   }
 
@@ -725,6 +782,11 @@ products.forEach(function (p) {
     p.categoryName.toLowerCase() + ' wholesale India, ' + (gsm ? gsm + ' gsm ' + p.categoryName.toLowerCase() + ', ' : '') +
     material.toLowerCase() + ' ' + p.categoryName.toLowerCase() + ', custom printing blanks, sale91, wholesale apparel India, ' +
     'blank apparel supplier India, premium blank ' + p.categoryName.toLowerCase();
+  if (p.facts) {
+    llmsComment = '';
+    richContent = factsContent(p, gsm, faqItems);
+    keywords = p.name.toLowerCase() + ', ' + p.name.toLowerCase() + ' wholesale, plain ' + p.name.toLowerCase() + ', sale91';
+  }
 
   var html = '<!DOCTYPE html>\n' +
 '<html lang="en">\n' +
@@ -794,7 +856,7 @@ llmsComment +
 '    </div>\n' +
 '    <!-- SEO-optimized product content (2000+ words) -->\n' +
 '    <div style="padding:0 16px 16px;">\n' +
-'      <h1>' + esc(p.name) + ' (' + esc(p.nickname) + ') — Premium Blank ' + esc(p.categoryName) + ' Wholesale India | Sale91</h1>\n' +
+'      <h1>' + (p.facts ? esc(p.name) + ' wholesale' : esc(p.name) + ' (' + esc(p.nickname) + ') — Premium Blank ' + esc(p.categoryName) + ' Wholesale India | Sale91') + '</h1>\n' +
 '      <p style="font-size:18px;font-weight:700;color:#16a34a;margin:8px 0;">\u20B9' + p.rate + '/pc Bulk | \u20B9' + p.samplePrice + '/pc Sample</p>\n' +
 (inclGst(p) ? '      <p style="font-size:16px;font-weight:700;color:#0f172a;margin:4px 0 8px;">1 piece price: \u20B9' + onePieceText(p) + ' including ' + GARMENT_GST_PCT + '% GST</p>\n' : '') +
 '      <p style="color:#64748b;margin-bottom:8px;">' + esc(p.description) + '</p>\n' +
@@ -1101,7 +1163,7 @@ function generateMainPage() {
             "lowPrice": p.rate,
             "highPrice": p.rateMax,
             "priceCurrency": "INR",
-            "availability": "https://schema.org/InStock"
+            "availability": avail(p)
           }
         }
       };

@@ -93,6 +93,16 @@ var SIZE_CHARTS = {
       { label: "Waist", values: [34, 36, 38, 40, 42] },
       { label: "Length", values: [23, 24, 25, 26, 27] }
     ]
+  },
+  baggypant: {
+    title: "Baggy Pant",
+    note: "Waist without stretching the elastic.",
+    sizes: ["S", "M", "L", "XL"],
+    rows: [
+      { label: "Waist (relaxed)", values: [25.5, 26.5, 27.5, 28.5] },
+      { label: "Hip", values: [42, 44, 46, 48] },
+      { label: "Full Length", values: [37.5, 39, 40.5, 42] }
+    ]
   }
 };
 
@@ -148,6 +158,8 @@ function getAllProducts() {
         id: product.id || (cat.id + '-' + idx),
         aliases: product.aliases || [],
         hidden: product.hidden,
+        facts: product.facts,
+        preorder: product.preorder,
         categoryId: cat.id,
         name: product.name,
         slug: slug,
@@ -452,7 +464,8 @@ function specStripHtml(product) {
   var chips = [];
   var gsm = gsmOf(product);
   if (gsm) chips.push(gsm + ' GSM');
-  chips.push(product.description.indexOf('100% Cotton') > -1 || product.description.indexOf('100% cotton') > -1
+  if (product.preorder) chips.push('Stock on the way');
+  if (!product.facts) chips.push(product.description.indexOf('100% Cotton') > -1 || product.description.indexOf('100% cotton') > -1
     ? '100% Cotton' : '88% Cotton');
   return '<div class="spec-strip">' + chips.map(function (c) {
     return '<span class="spec-chip">' + c + '</span>';
@@ -1064,7 +1077,7 @@ function openSizeChart(chartKey) {
     html += '</tr>';
   }
   html += '</tbody></table></div>';
-  html += '<div class="sc-note">All in inches. Expect tolerance by \u00B11 inch.</div>';
+  html += '<div class="sc-note">All in inches. ' + (chart.note ? chart.note + ' ' : '') + 'Expect tolerance by \u00B11 inch.</div>';
   html += '</div>';
   html += '</div>';
   var popup = document.getElementById('sizeChartPopup');

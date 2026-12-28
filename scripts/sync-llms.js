@@ -196,6 +196,7 @@ function generatePriceTable(products) {
     'premium-polo': '100% Cotton Honeycomb',
     'cotton-polo': '88% Cotton, 12% Polyester',
     'women-rneck': 'Cotton Lycra',
+    'baggy-pant': '-',
   };
 
   for (const p of products) {

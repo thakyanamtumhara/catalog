@@ -21,7 +21,8 @@
     'hoodie-430gsm': { pc: ['Dropsho Hoodie 430gsm', 'Hoodie 430gsm-2'], ph: 'hoodie-430gsm' },
     'sweatshirt': { pc: ['Sweatshirt', 'Sweatshirt-2'], ph: 'sweatshirt' },
     'kids-round-neck': { pc: ['Kids Rneck'], ph: 'kids-rneck' },
-    'shorts': { pc: ['Shorts'], ph: 'shorts' }
+    'shorts': { pc: ['Shorts'], ph: 'shorts' },
+    'baggy-pant': { pc: ['Baggy Pant'], ph: 'baggy-pant', skip: /\/(17|19|21)\.webp/ }
   };
 
   var COLOUR_ALIAS = { biege: 'beige', charcol: 'charcoal', gray: 'grey' };
@@ -122,7 +123,7 @@
         colours.forEach(function (c, i) { rank[c.key] = i; });
         photos = list
           .map(function (ph, i) { return { url: ph.u, key: colourKey(ph.c), i: i }; })
-          .filter(function (ph) { return ph.url && rank[ph.key] != null; })
+          .filter(function (ph) { return ph.url && rank[ph.key] != null && !(src.skip && src.skip.test(ph.url)); })
           .sort(function (a, b) { return rank[a.key] - rank[b.key] || a.i - b.i; })
           .map(function (ph) { return { url: ph.url, key: ph.key, colour: colours[rank[ph.key]].name }; });
       }

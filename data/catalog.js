@@ -509,6 +509,25 @@ const CATALOG_DATA = {
           sizes: ["XS", "S", "M", "L", "XL"],
           bulkPrices: [217, 217, 217, 217, 217],
           catalogUrl: "https://docs.google.com/presentation/d/1afUhzGUsjkTeVSoNkWbN4YJIUaoIPNXns18VGp2Lpig/pub?start=false&loop=false&delayms=3000"
+        },
+        {
+          name: "Baggy Pant",
+          slug: "baggy-pant",
+          id: "kids-and-more-2",
+          nickname: "Baggy Pant",
+          facts: true,
+          preorder: true,
+          description: "Baggy Pant, 240gsm, Elastic waist with drawstring, 2 side pockets (right one with zip)",
+          sizeChart: "baggypant",
+          rate: 230,
+          samplePrice: 280,
+          moq: 10,
+          colors: ["Black", "Navy"],
+          colorCodes: ["#222222", "#2B3558"],
+          imageFiles: [2,3,4,5,6,7],
+          imageAlts: ["Back", "Side", "Street look", "Waist and drawstring", "Flat", "Real photo of the pant"],
+          sizes: ["S", "M", "L", "XL", "XXL"],
+          bulkPrices: [230, 230, 230, 230, 230]
         }
       ]
     }

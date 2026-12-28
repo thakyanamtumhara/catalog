@@ -51,14 +51,14 @@
               "colorCodes": [
                 "#222222",
                 "#FFFFFF",
-                "#C4B7D5",
-                "#D4C5A9",
+                "#DDBCE0",
+                "#E4CB98",
                 "#DC143C",
-                "#9CAF88",
-                "#8B4513",
-                "#FAF5E4",
-                "#FF6B35",
-                "#1E3A5F"
+                "#BFD8C0",
+                "#5F443E",
+                "#F3EEE0",
+                "#F75B02",
+                "#2B3558"
               ],
               "pricePerSize": {
                 "S": 200,
@@ -91,14 +91,14 @@
           "colorCodes": [
             "#222222",
             "#FFFFFF",
-            "#C4B7D5",
-            "#D4C5A9",
+            "#DDBCE0",
+            "#E4CB98",
             "#DC143C",
-            "#9CAF88",
-            "#8B4513",
-            "#FAF5E4",
-            "#FF6B35",
-            "#1E3A5F"
+            "#BFD8C0",
+            "#5F443E",
+            "#F3EEE0",
+            "#F75B02",
+            "#2B3558"
           ],
           "imageCount": 12,
           "catalogUrl": "https://www.bulkplaintshirt.com/catalog/p/oversize-210gsm/",
@@ -198,18 +198,18 @@
               "colorCodes": [
                 "#222222",
                 "#FFFFFF",
-                "#1E3A5F",
+                "#2B3558",
                 "#DC143C",
-                "#800020",
-                "#FAF5E4",
-                "#D4C5A9",
-                "#C4B7D5",
-                "#8B4513",
-                "#FF8FAB",
-                "#36454F",
-                "#4B5320",
-                "#B0D4F1",
-                "#4169E1"
+                "#842A40",
+                "#F3EEE0",
+                "#E4CB98",
+                "#DDBCE0",
+                "#5F443E",
+                "#E5A9A3",
+                "#4C4E53",
+                "#757A4B",
+                "#97D5E3",
+                "#2C4B93"
               ],
               "pricePerSize": {
                 "XS": 205,
@@ -247,18 +247,18 @@
           "colorCodes": [
             "#222222",
             "#FFFFFF",
-            "#1E3A5F",
+            "#2B3558",
             "#DC143C",
-            "#800020",
-            "#FAF5E4",
-            "#D4C5A9",
-            "#C4B7D5",
-            "#8B4513",
-            "#FF8FAB",
-            "#36454F",
-            "#4B5320",
-            "#B0D4F1",
-            "#4169E1"
+            "#842A40",
+            "#F3EEE0",
+            "#E4CB98",
+            "#DDBCE0",
+            "#5F443E",
+            "#E5A9A3",
+            "#4C4E53",
+            "#757A4B",
+            "#97D5E3",
+            "#2C4B93"
           ],
           "imageCount": 27,
           "catalogUrl": "https://www.bulkplaintshirt.com/catalog/p/oversize-240gsm/",
@@ -382,12 +382,12 @@
                 "Army Green"
               ],
               "colorCodes": [
-                "#222222",
-                "#8B4513",
-                "#1E3A5F",
-                "#800020",
-                "#DC143C",
-                "#4B5320"
+                "#5E6064",
+                "#85553C",
+                "#474B73",
+                "#9A2350",
+                "#DE3B74",
+                "#97A388"
               ],
               "pricePerSize": {
                 "XS": 250,
@@ -415,12 +415,12 @@
             "Army Green"
           ],
           "colorCodes": [
-            "#222222",
-            "#8B4513",
-            "#1E3A5F",
-            "#800020",
-            "#DC143C",
-            "#4B5320"
+            "#5E6064",
+            "#85553C",
+            "#474B73",
+            "#9A2350",
+            "#DE3B74",
+            "#97A388"
           ],
           "imageCount": 4,
           "catalogUrl": "https://www.bulkplaintshirt.com/catalog/p/acidwash-oversize/",
@@ -471,18 +471,18 @@
               "colorCodes": [
                 "#222222",
                 "#FFFFFF",
-                "#800020",
-                "#1E3A5F",
+                "#842A40",
+                "#2B3558",
                 "#E6A817",
                 "#DC143C",
-                "#006A4E",
-                "#D4C5A9",
-                "#4169E1",
-                "#C4B7D5",
-                "#87CEEB",
-                "#808080",
-                "#FF6600",
-                "#4B5320"
+                "#1F4F42",
+                "#E4CB98",
+                "#2250B4",
+                "#DDBCE0",
+                "#86D8E8",
+                "#BABEC2",
+                "#E8630C",
+                "#757A4B"
               ],
               "pricePerSize": {
                 "36": 158,
@@ -524,18 +524,18 @@
           "colorCodes": [
             "#222222",
             "#FFFFFF",
-            "#800020",
-            "#1E3A5F",
+            "#842A40",
+            "#2B3558",
             "#E6A817",
             "#DC143C",
-            "#006A4E",
-            "#D4C5A9",
-            "#4169E1",
-            "#C4B7D5",
-            "#87CEEB",
-            "#808080",
-            "#FF6600",
-            "#4B5320"
+            "#1F4F42",
+            "#E4CB98",
+            "#2250B4",
+            "#DDBCE0",
+            "#86D8E8",
+            "#BABEC2",
+            "#E8630C",
+            "#757A4B"
           ],
           "imageCount": 14,
           "catalogUrl": "https://www.bulkplaintshirt.com/catalog/p/true-biowash-round-neck/",
@@ -575,13 +575,13 @@
               "colorCodes": [
                 "#222222",
                 "#FFFFFF",
-                "#1E3A5F",
+                "#2B3558",
                 "#DC143C",
-                "#8B4513",
-                "#800020",
-                "#36454F",
-                "#FAF5E4",
-                "#FF8FAB"
+                "#5F443E",
+                "#842A40",
+                "#4C4E53",
+                "#F3EEE0",
+                "#E5A9A3"
               ],
               "pricePerSize": {
                 "36": 150,
@@ -618,13 +618,13 @@
           "colorCodes": [
             "#222222",
             "#FFFFFF",
-            "#1E3A5F",
+            "#2B3558",
             "#DC143C",
-            "#8B4513",
-            "#800020",
-            "#36454F",
-            "#FAF5E4",
-            "#FF8FAB"
+            "#5F443E",
+            "#842A40",
+            "#4C4E53",
+            "#F3EEE0",
+            "#E5A9A3"
           ],
           "imageCount": 27,
           "catalogUrl": "https://www.bulkplaintshirt.com/catalog/p/biowash-round-neck/",
@@ -717,8 +717,8 @@
               "colorCodes": [
                 "#222222",
                 "#FFFFFF",
-                "#1E3A5F",
-                "#FAF5E4",
+                "#2B3558",
+                "#F3EEE0",
                 "#DC143C"
               ],
               "pricePerSize": {
@@ -752,8 +752,8 @@
           "colorCodes": [
             "#222222",
             "#FFFFFF",
-            "#1E3A5F",
-            "#FAF5E4",
+            "#2B3558",
+            "#F3EEE0",
             "#DC143C"
           ],
           "imageCount": 15,
@@ -788,8 +788,8 @@
               "colorCodes": [
                 "#E46C9A",
                 "#F5A1AC",
-                "#D7D1BF",
-                "#F57E6F"
+                "#DDD5C0",
+                "#F08374"
               ],
               "pricePerSize": {
                 "S": 170,
@@ -816,8 +816,8 @@
           "colorCodes": [
             "#E46C9A",
             "#F5A1AC",
-            "#D7D1BF",
-            "#F57E6F"
+            "#DDD5C0",
+            "#F08374"
           ],
           "imageCount": 5,
           "catalogUrl": "https://www.bulkplaintshirt.com/catalog/p/women-rneck/",
@@ -858,8 +858,8 @@
               "colorCodes": [
                 "#222222",
                 "#FFFFFF",
-                "#1E3A5F",
-                "#800020"
+                "#2B3558",
+                "#842A40"
               ],
               "pricePerSize": {
                 "36": 249,
@@ -891,8 +891,8 @@
           "colorCodes": [
             "#222222",
             "#FFFFFF",
-            "#1E3A5F",
-            "#800020"
+            "#2B3558",
+            "#842A40"
           ],
           "imageCount": 19,
           "catalogUrl": "https://www.bulkplaintshirt.com/catalog/p/premium-polo/",
@@ -930,10 +930,10 @@
               "colorCodes": [
                 "#222222",
                 "#FFFFFF",
-                "#1E3A5F",
-                "#808080",
-                "#800020",
-                "#36454F",
+                "#2B3558",
+                "#BABEC2",
+                "#842A40",
+                "#4C4E53",
                 "#DC143C"
               ],
               "pricePerSize": {
@@ -969,10 +969,10 @@
           "colorCodes": [
             "#222222",
             "#FFFFFF",
-            "#1E3A5F",
-            "#808080",
-            "#800020",
-            "#36454F",
+            "#2B3558",
+            "#BABEC2",
+            "#842A40",
+            "#4C4E53",
             "#DC143C"
           ],
           "imageCount": 16,
@@ -1096,11 +1096,11 @@
               ],
               "colorCodes": [
                 "#FFFFFF",
-                "#1E3A5F",
-                "#4B5320",
-                "#FAF5E4",
-                "#800020",
-                "#808080",
+                "#2B3558",
+                "#555B49",
+                "#F3EEE0",
+                "#842A40",
+                "#BABEC2",
                 "#DC143C"
               ],
               "pricePerSize": {
@@ -1136,11 +1136,11 @@
           "colorCodes": [
             "#222222",
             "#FFFFFF",
-            "#1E3A5F",
-            "#4B5320",
-            "#FAF5E4",
-            "#800020",
-            "#808080",
+            "#2B3558",
+            "#555B49",
+            "#F3EEE0",
+            "#842A40",
+            "#BABEC2",
             "#DC143C"
           ],
           "imageCount": 24,
@@ -1198,9 +1198,9 @@
                 "Off-white"
               ],
               "colorCodes": [
-                "#1E3A5F",
+                "#2B3558",
                 "#FFFFFF",
-                "#FAF5E4"
+                "#F3EEE0"
               ],
               "pricePerSize": {
                 "S": 440,
@@ -1230,9 +1230,9 @@
           ],
           "colorCodes": [
             "#222222",
-            "#1E3A5F",
+            "#2B3558",
             "#FFFFFF",
-            "#FAF5E4"
+            "#F3EEE0"
           ],
           "imageCount": 12,
           "catalogUrl": "https://www.bulkplaintshirt.com/catalog/p/hoodie-430gsm/",
@@ -1324,7 +1324,7 @@
               ],
               "colorCodes": [
                 "#222222",
-                "#1E3A5F"
+                "#2B3558"
               ],
               "pricePerSize": {
                 "S": 235,
@@ -1352,9 +1352,9 @@
                 "Off-white"
               ],
               "colorCodes": [
-                "#800020",
+                "#842A40",
                 "#FFFFFF",
-                "#FAF5E4"
+                "#F3EEE0"
               ],
               "pricePerSize": {
                 "S": 250,
@@ -1385,10 +1385,10 @@
           ],
           "colorCodes": [
             "#222222",
-            "#1E3A5F",
-            "#800020",
+            "#2B3558",
+            "#842A40",
             "#FFFFFF",
-            "#FAF5E4"
+            "#F3EEE0"
           ],
           "imageCount": 14,
           "catalogUrl": "https://www.bulkplaintshirt.com/catalog/p/sweatshirt/",
@@ -1433,7 +1433,7 @@
                 "#222222",
                 "#FFFFFF",
                 "#DC143C",
-                "#FFB6C1",
+                "#F39CBB",
                 "#E6A817"
               ],
               "pricePerSize": {
@@ -1470,12 +1470,67 @@
             "#222222",
             "#FFFFFF",
             "#DC143C",
-            "#FFB6C1",
+            "#F39CBB",
             "#E6A817"
           ],
           "imageCount": 5,
           "catalogUrl": "https://www.bulkplaintshirt.com/catalog/p/kids-round-neck/",
           "imageBaseUrl": "https://www.bulkplaintshirt.com/catalog/images/kids-round-neck/"
+        },
+        {
+          "name": "Baggy Pant",
+          "slug": "baggy-pant",
+          "description": "Baggy Pant, 240gsm, Elastic waist with drawstring, 2 side pockets (right one with zip)",
+          "gsm": 240,
+          "bulkPriceFrom": 230,
+          "bulkPriceTo": 230,
+          "moq": 10,
+          "samplePriceFrom": 280,
+          "samplePriceTo": 280,
+          "sizes": [
+            "S",
+            "M",
+            "L",
+            "XL",
+            "XXL"
+          ],
+          "rates": [
+            {
+              "colors": [
+                "Black",
+                "Navy"
+              ],
+              "colorCodes": [
+                "#222222",
+                "#2B3558"
+              ],
+              "pricePerSize": {
+                "S": 230,
+                "M": 230,
+                "L": 230,
+                "XL": 230,
+                "XXL": 230
+              },
+              "priceBands": [
+                {
+                  "sizes": "S–XXL",
+                  "price": 230
+                }
+              ],
+              "samplePrice": 280
+            }
+          ],
+          "colors": [
+            "Black",
+            "Navy"
+          ],
+          "colorCodes": [
+            "#222222",
+            "#2B3558"
+          ],
+          "imageCount": 7,
+          "catalogUrl": "https://www.bulkplaintshirt.com/catalog/p/baggy-pant/",
+          "imageBaseUrl": "https://www.bulkplaintshirt.com/catalog/images/baggy-pant/"
         }
       ]
     }
