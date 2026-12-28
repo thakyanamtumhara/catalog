@@ -1498,11 +1498,13 @@
             {
               "colors": [
                 "Black",
-                "Navy"
+                "Navy",
+                "Grey Melange"
               ],
               "colorCodes": [
                 "#222222",
-                "#2B3558"
+                "#2B3558",
+                "#BABEC2"
               ],
               "pricePerSize": {
                 "S": 230,
@@ -1522,11 +1524,13 @@
           ],
           "colors": [
             "Black",
-            "Navy"
+            "Navy",
+            "Grey Melange"
           ],
           "colorCodes": [
             "#222222",
-            "#2B3558"
+            "#2B3558",
+            "#BABEC2"
           ],
           "imageCount": 7,
           "catalogUrl": "https://www.bulkplaintshirt.com/catalog/p/baggy-pant/",

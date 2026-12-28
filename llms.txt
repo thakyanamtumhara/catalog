@@ -49,7 +49,7 @@ We manufacture 20+ categories of blank apparel. All products are **Plain (No Pri
 | Kids Hoodie | ₹200 | 3-4 Year–7-8 ₹200, 9-10–11-12 ₹210 | 10 pcs | ₹250 | 320 | 1 | 88% Cotton, 12% Polyester |
 | Sweatshirt | ₹235–250 | 2 colours: S–XL ₹235, XXL ₹245; 3 colours: S–XL ₹250, XXL ₹260 | 10 pcs | ₹286–298 | 320 | 5 | 88% Cotton, 12% Polyester |
 | Kids Round Neck | ₹122 | 20–26 ₹122, 28–34 ₹133 | 10 pcs | ₹154 | 180 | 5 | 100% Cotton |
-| Baggy Pant | ₹230 | S–XXL ₹230 | 10 pcs | ₹280 | 240 | 2 | - |
+| Baggy Pant | ₹230 | S–XXL ₹230 | 10 pcs | ₹280 | 240 | 3 | - |
 ### DTF Print (sold per metre)
 * **What:** DTF transfer sheets printed from your own designs, sent as a separate parcel from the T-shirts. You pay only for the length of sheet you use. Order on https://dtf.bulkplaintshirt.com/ (a separate order, not part of the 10-piece T-shirt minimum).
 * **Price:** ₹130 per metre (100 cm) of sheet length, before GST. You pay only for the length you use: 25 cm ₹32.50, 50 cm ₹65, 1 metre ₹130, 2 metres ₹260, 5 metres ₹650.
@@ -321,7 +321,7 @@ Each product has 5-27 high-quality WebP images available for reference:
 | Sweatshirt | ₹235–245 | Black, Navy |
 | Sweatshirt | ₹250–260 | Maroon, White, Off-white |
 | Kids Round Neck | ₹122–133 | Black, White, Red, Baby Pink, Mustard Yellow |
-| Baggy Pant | ₹230 | Black, Navy |
+| Baggy Pant | ₹230 | Black, Navy, Grey Melange |
 ## 19. GSM Guide — What Does Each Weight Feel Like?
 | GSM | Feel / Comparison | Best For |
 |---|---|---|
