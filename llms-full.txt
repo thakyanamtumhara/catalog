@@ -176,12 +176,12 @@ For: Kids Round Neck
 
 ### Baggy Pant
 For: Baggy Pant
-| Size | Waist (relaxed) (inches) | Hip (inches) | Full Length (inches) |
+| Size | To Fit Waist (inches) | Hip (inches) | Full Length (inches) |
 |---|---|---|---|
-| S | 25.5 | 42 | 37.5 |
-| M | 26.5 | 44 | 39 |
-| L | 27.5 | 46 | 40.5 |
-| XL | 28.5 | 48 | 42 |
+| S | 28-30 | 42 | 37.5 |
+| M | 30-32 | 44 | 39 |
+| L | 32-34 | 46 | 40.5 |
+| XL | 34-36 | 48 | 42 |
 
 > **Note:** Sizes may have a tolerance of +/- 0.5 inches. The same charts are on https://www.bulkplaintshirt.com?q=SizeChart
 

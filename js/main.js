@@ -96,10 +96,10 @@ var SIZE_CHARTS = {
   },
   baggypant: {
     title: "Baggy Pant",
-    note: "Waist without stretching the elastic.",
+    note: "To Fit Waist = body waist range. Hip = garment circumference. Full Length = waist to hem.",
     sizes: ["S", "M", "L", "XL"],
     rows: [
-      { label: "Waist (relaxed)", values: [25.5, 26.5, 27.5, 28.5] },
+      { label: "To Fit Waist", values: ["28-30", "30-32", "32-34", "34-36"] },
       { label: "Hip", values: [42, 44, 46, 48] },
       { label: "Full Length", values: [37.5, 39, 40.5, 42] }
     ]
