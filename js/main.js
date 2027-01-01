@@ -97,11 +97,11 @@ var SIZE_CHARTS = {
   baggypant: {
     title: "Baggy Pant",
     note: "To Fit Waist = body waist range. Hip = garment circumference. Full Length = waist to hem.",
-    sizes: ["S", "M", "L", "XL"],
+    sizes: ["S", "M", "L", "XL", "XXL"],
     rows: [
-      { label: "To Fit Waist", values: ["28-30", "30-32", "32-34", "34-36"] },
-      { label: "Hip", values: [42, 44, 46, 48] },
-      { label: "Full Length", values: [37.5, 39, 40.5, 42] }
+      { label: "To Fit Waist", values: ["30-32", "32-34", "34-36", "36-38", "38-40"] },
+      { label: "Hip", values: [42, 44, 46, 48, 50] },
+      { label: "Full Length", values: [37.5, 39, 40.5, 42, 43.5] }
     ]
   }
 };

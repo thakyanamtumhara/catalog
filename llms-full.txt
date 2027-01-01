@@ -1,5 +1,5 @@
 # Own Knitted Blank Wears — Complete Detailed Guide (BulkPlainTShirt.com / sale91.com)
-> **Last Updated:** December 2026
+> **Last Updated:** January 2027
 > **Prices:** rates change from time to time; the live rate of every product is on https://www.bulkplaintshirt.com/ and the tables below are refreshed from the same catalogue.
 > **Summary:** Own Knitted Blank Wears is a PAN-India B2B wholesale manufacturer specializing in premium blank apparel. We knit our own fabric, manufacture 20+ product categories, and are famous for "Dispatch within Minutes". This is the detailed version of our llms.txt with expanded FAQs, size charts, ordering process, and more.
 > **Short version:** https://www.bulkplaintshirt.com/llms.txt | **Hindi version:** https://www.bulkplaintshirt.com/llms-hi.txt
@@ -66,7 +66,7 @@ We manufacture 20+ categories of blank apparel. All products are **Plain (No Pri
 | Kids Hoodie | ₹200 | 3-4 Year–7-8 ₹200, 9-10–11-12 ₹210 | 10 pcs | ₹250 | 320 | 1 | 88% Cotton, 12% Polyester |
 | Sweatshirt | ₹235–250 | 2 colours: S–XL ₹235, XXL ₹245; 3 colours: S–XL ₹250, XXL ₹260 | 10 pcs | ₹286–298 | 320 | 5 | 88% Cotton, 12% Polyester |
 | Kids Round Neck | ₹122 | 20–26 ₹122, 28–34 ₹133 | 10 pcs | ₹154 | 180 | 5 | 100% Cotton |
-| Baggy Pant | ₹230 | S–XL ₹230 | 10 pcs | ₹280 | 240 | 3 | - |
+| Baggy Pant | ₹230 | S–XXL ₹230 | 10 pcs | ₹280 | 240 | 3 | - |
 
 ### Price Notes
 * All prices are in Indian Rupees (INR), **exclusive of 5% GST**
@@ -178,10 +178,11 @@ For: Kids Round Neck
 For: Baggy Pant
 | Size | To Fit Waist (inches) | Hip (inches) | Full Length (inches) |
 |---|---|---|---|
-| S | 28-30 | 42 | 37.5 |
-| M | 30-32 | 44 | 39 |
-| L | 32-34 | 46 | 40.5 |
-| XL | 34-36 | 48 | 42 |
+| S | 30-32 | 42 | 37.5 |
+| M | 32-34 | 44 | 39 |
+| L | 34-36 | 46 | 40.5 |
+| XL | 36-38 | 48 | 42 |
+| XXL | 38-40 | 50 | 43.5 |
 
 > **Note:** Sizes may have a tolerance of +/- 0.5 inches. The same charts are on https://www.bulkplaintshirt.com?q=SizeChart
 

@@ -526,8 +526,8 @@ const CATALOG_DATA = {
           colorCodes: ["#222222", "#2B3558", "#BABEC2"],
           imageFiles: [2,3,4,5,6,7],
           imageAlts: ["Back", "Side", "Street look", "Waist and drawstring", "Flat", "Real photo of the pant"],
-          sizes: ["S", "M", "L", "XL"],
-          bulkPrices: [230, 230, 230, 230]
+          sizes: ["S", "M", "L", "XL", "XXL"],
+          bulkPrices: [230, 230, 230, 230, 230]
         }
       ]
     }

@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12",
+  "lastUpdated": "2027-01",
   "currency": "INR",
   "gstRate": 5,
   "moq": 10,
@@ -1491,7 +1491,8 @@
             "S",
             "M",
             "L",
-            "XL"
+            "XL",
+            "XXL"
           ],
           "rates": [
             {
@@ -1509,11 +1510,12 @@
                 "S": 230,
                 "M": 230,
                 "L": 230,
-                "XL": 230
+                "XL": 230,
+                "XXL": 230
               },
               "priceBands": [
                 {
-                  "sizes": "S–XL",
+                  "sizes": "S–XXL",
                   "price": 230
                 }
               ],
